@@ -1,0 +1,1270 @@
+{
+  "engine": "vyron_analyzer.py (TF-IDF + Cosine Similarity + Recency Decay)",
+  "total_clusters": 33,
+  "total_board_appearances": 221,
+  "board_distribution": {
+    "Dhaka": 84,
+    "Cumilla": 38,
+    "Rajshahi": 32,
+    "Chattogram": 21,
+    "Jashore": 20,
+    "Sylhet": 13,
+    "Dinajpur": 7,
+    "Barishal": 3,
+    "Mymensingh": 3
+  },
+  "year_distribution": {
+    "2019": 33,
+    "2020": 14,
+    "2021": 27,
+    "2022": 31,
+    "2023": 32,
+    "2024": 38,
+    "2025": 46
+  },
+  "subject_summary": {
+    "Accounting": {
+      "question_clusters": 11,
+      "avg_repeat_score": 62.5,
+      "max_repeat_score": 80
+    },
+    "Finance": {
+      "question_clusters": 8,
+      "avg_repeat_score": 62.8,
+      "max_repeat_score": 79
+    },
+    "Management": {
+      "question_clusters": 6,
+      "avg_repeat_score": 61.7,
+      "max_repeat_score": 72
+    },
+    "Marketing": {
+      "question_clusters": 4,
+      "avg_repeat_score": 59.0,
+      "max_repeat_score": 72
+    },
+    "ICT": {
+      "question_clusters": 2,
+      "avg_repeat_score": 62.5,
+      "max_repeat_score": 70
+    },
+    "Bangla": {
+      "question_clusters": 1,
+      "avg_repeat_score": 53.0,
+      "max_repeat_score": 53
+    },
+    "English": {
+      "question_clusters": 1,
+      "avg_repeat_score": 55.0,
+      "max_repeat_score": 55
+    }
+  },
+  "top_repeated": [
+    {
+      "id": "ACC1-01",
+      "subject": "Accounting",
+      "subject_bn": "হিসাববিজ্ঞান",
+      "paper": "1st",
+      "type": "CQ",
+      "topic": "বিশদ আয় বিবরণী ও আর্থিক অবস্থার বিবরণী (সমন্বয়সহ)",
+      "chapter": "অধ্যায় ৯: আর্থিক বিবরণী",
+      "repeat_count": 9,
+      "board_count": 5,
+      "college_count": 3,
+      "recent_2y_hits": 4,
+      "repeat_score": 80,
+      "tier": "CRITICAL",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Jashore",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "ACC2-01",
+          "similarity": 0.466
+        },
+        {
+          "id": "ACC1-05",
+          "similarity": 0.254
+        },
+        {
+          "id": "ACC2-03",
+          "similarity": 0.142
+        }
+      ]
+    },
+    {
+      "id": "FIN1-01",
+      "subject": "Finance",
+      "subject_bn": "ফিন্যান্স, ব্যাংকিং ও বিমা",
+      "paper": "1st",
+      "type": "CQ",
+      "topic": "চক্রবৃদ্ধিকরণ, বাট্টাকরণ, EAR এবং সাধারণ ও অগ্রিম বার্ষিক বৃত্তি",
+      "chapter": "অধ্যায় ৩: অর্থের সময়মূল্য",
+      "repeat_count": 9,
+      "board_count": 5,
+      "college_count": 3,
+      "recent_2y_hits": 4,
+      "repeat_score": 79,
+      "tier": "CRITICAL",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Jashore",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": []
+    },
+    {
+      "id": "ACC2-03",
+      "subject": "Accounting",
+      "subject_bn": "হিসাববিজ্ঞান",
+      "paper": "2nd",
+      "type": "CQ",
+      "topic": "চলতি অনুপাত, ত্বরিত অনুপাত, মোট ও নিট মুনাফা অনুপাত",
+      "chapter": "অধ্যায় ৬: আর্থিক বিবরণী বিশ্লেষণ (অনুপাত বিশ্লেষণ)",
+      "repeat_count": 8,
+      "board_count": 5,
+      "college_count": 3,
+      "recent_2y_hits": 3,
+      "repeat_score": 72,
+      "tier": "HIGH",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Jashore",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "ACC1-01",
+          "similarity": 0.142
+        },
+        {
+          "id": "FIN1-04",
+          "similarity": 0.11
+        },
+        {
+          "id": "ACC2-01",
+          "similarity": 0.081
+        }
+      ]
+    },
+    {
+      "id": "MGT2-01",
+      "subject": "Management",
+      "subject_bn": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা",
+      "paper": "2nd",
+      "type": "CQ",
+      "topic": "হেনরি ফেয়লের ব্যবস্থাপনার ১৪টি নীতি (বিশেষত আদেশের ঐক্য ও নির্দেশনার ঐক্য)",
+      "chapter": "অধ্যায় ১: ব্যবস্থাপনার ধারণা (নীতিসমূহ)",
+      "repeat_count": 8,
+      "board_count": 5,
+      "college_count": 3,
+      "recent_2y_hits": 3,
+      "repeat_score": 72,
+      "tier": "HIGH",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Jashore",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "FIN2-01",
+          "similarity": 0.111
+        }
+      ]
+    },
+    {
+      "id": "MKT2-01",
+      "subject": "Marketing",
+      "subject_bn": "উৎপাদন ব্যবস্থাপনা ও বিপণন",
+      "paper": "2nd",
+      "type": "CQ",
+      "topic": "বিপণন মিশ্রণ (4P) ও বাজার বিভক্তিকরণের ভিত্তি",
+      "chapter": "অধ্যায় ৩ ও ৪: বিপণন কার্যাবলি ও বাজার বিভক্তিকরণ",
+      "repeat_count": 8,
+      "board_count": 5,
+      "college_count": 3,
+      "recent_2y_hits": 3,
+      "repeat_score": 72,
+      "tier": "HIGH",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Jashore",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "MKT2-02",
+          "similarity": 0.172
+        }
+      ]
+    },
+    {
+      "id": "FIN1-02",
+      "subject": "Finance",
+      "subject_bn": "ফিন্যান্স, ব্যাংকিং ও বিমা",
+      "paper": "1st",
+      "type": "CQ",
+      "topic": "PBP, ARR, NPV ও PI পদ্ধতিতে প্রকল্প মূল্যায়ন",
+      "chapter": "অধ্যায় ৮: মূলধন বাজেটিং ও বিনিয়োগ সিদ্ধান্ত",
+      "repeat_count": 8,
+      "board_count": 5,
+      "college_count": 2,
+      "recent_2y_hits": 3,
+      "repeat_score": 70,
+      "tier": "HIGH",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Dinajpur",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "FIN1-04",
+          "similarity": 0.114
+        },
+        {
+          "id": "ACC1-03",
+          "similarity": 0.087
+        }
+      ]
+    },
+    {
+      "id": "ICT-01",
+      "subject": "ICT",
+      "subject_bn": "তথ্য ও যোগাযোগ প্রযুক্তি",
+      "paper": "Single",
+      "type": "CQ",
+      "topic": "২-এর পরিপূরক, বাইনারি যোগ-বিয়োগ ও লজিক গেইট (NAND/NOR সর্বজনীন)",
+      "chapter": "অধ্যায় ৩: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস",
+      "repeat_count": 8,
+      "board_count": 5,
+      "college_count": 2,
+      "recent_2y_hits": 3,
+      "repeat_score": 70,
+      "tier": "HIGH",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Jashore",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": []
+    },
+    {
+      "id": "MGT1-02",
+      "subject": "Management",
+      "subject_bn": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা",
+      "paper": "1st",
+      "type": "CQ",
+      "topic": "স্মারকলিপি বনাম পরিমেল নিয়মাবলি এবং পাবলিক বনাম প্রাইভেট কোম্পানি",
+      "chapter": "অধ্যায় ৫: যৌথ মূলধনী ব্যবসায়",
+      "repeat_count": 7,
+      "board_count": 5,
+      "college_count": 3,
+      "recent_2y_hits": 3,
+      "repeat_score": 66,
+      "tier": "HIGH",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Rajshahi",
+        "Sylhet"
+      ],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "ACC2-01",
+          "similarity": 0.084
+        }
+      ]
+    },
+    {
+      "id": "ACC2-01",
+      "subject": "Accounting",
+      "subject_bn": "হিসাববিজ্ঞান",
+      "paper": "2nd",
+      "type": "CQ",
+      "topic": "আইনানুগ ছকে কোম্পানির বিশদ আয় ও আর্থিক অবস্থার বিবরণী",
+      "chapter": "অধ্যায় ৫: যৌথ মূলধনী কোম্পানির আর্থিক বিবরণী",
+      "repeat_count": 7,
+      "board_count": 4,
+      "college_count": 3,
+      "recent_2y_hits": 3,
+      "repeat_score": 65,
+      "tier": "HIGH",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "ACC1-01",
+          "similarity": 0.466
+        },
+        {
+          "id": "ACC1-05",
+          "similarity": 0.197
+        },
+        {
+          "id": "ACC2-02",
+          "similarity": 0.162
+        }
+      ]
+    },
+    {
+      "id": "FIN1-03",
+      "subject": "Finance",
+      "subject_bn": "ফিন্যান্স, ব্যাংকিং ও বিমা",
+      "paper": "1st",
+      "type": "CQ",
+      "topic": "প্রত্যাশিত আয় (E(R)), পরিমিত ব্যবধান (σ) ও বিভেদাঙ্ক (CV)",
+      "chapter": "অধ্যায় ৯: ঝুঁকি ও মুনাফার হার",
+      "repeat_count": 7,
+      "board_count": 5,
+      "college_count": 2,
+      "recent_2y_hits": 3,
+      "repeat_score": 65,
+      "tier": "HIGH",
+      "boards": [
+        "Cumilla",
+        "Dhaka",
+        "Jashore",
+        "Rajshahi",
+        "Sylhet"
+      ],
+      "years": [
+        2019,
+        2020,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": []
+    },
+    {
+      "id": "FIN2-01",
+      "subject": "Finance",
+      "subject_bn": "ফিন্যান্স, ব্যাংকিং ও বিমা",
+      "paper": "2nd",
+      "type": "CQ",
+      "topic": "ঋণ নিয়ন্ত্রণের সংখ্যাগত ও গুণগত পদ্ধতি",
+      "chapter": "অধ্যায় ২: কেন্দ্রীয় ব্যাংক",
+      "repeat_count": 7,
+      "board_count": 5,
+      "college_count": 2,
+      "recent_2y_hits": 3,
+      "repeat_score": 65,
+      "tier": "HIGH",
+      "boards": [
+        "Cumilla",
+        "Dhaka",
+        "Mymensingh",
+        "Rajshahi",
+        "Sylhet"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "ACC1-02",
+          "similarity": 0.222
+        },
+        {
+          "id": "MGT2-01",
+          "similarity": 0.111
+        }
+      ]
+    },
+    {
+      "id": "MGT2-03",
+      "subject": "Management",
+      "subject_bn": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা",
+      "paper": "2nd",
+      "type": "CQ",
+      "topic": "আব্রাহাম মাসলোর চাহিদা সোপান তত্ত্ব ও হার্জবার্গের দ্বি-উপাদান তত্ত্ব",
+      "chapter": "অধ্যায় ৭: প্রেষণা",
+      "repeat_count": 7,
+      "board_count": 5,
+      "college_count": 2,
+      "recent_2y_hits": 3,
+      "repeat_score": 65,
+      "tier": "HIGH",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Jashore",
+        "Mymensingh"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": []
+    },
+    {
+      "id": "ACC1-02",
+      "subject": "Accounting",
+      "subject_bn": "হিসাববিজ্ঞান",
+      "paper": "1st",
+      "type": "CQ",
+      "topic": "একক ও উভয় জের পদ্ধতিতে ব্যাংক সমন্বয়",
+      "chapter": "অধ্যায় ৩: ব্যাংক সমন্বয় বিবরণী",
+      "repeat_count": 7,
+      "board_count": 5,
+      "college_count": 2,
+      "recent_2y_hits": 3,
+      "repeat_score": 64,
+      "tier": "HIGH",
+      "boards": [
+        "Cumilla",
+        "Dhaka",
+        "Dinajpur",
+        "Rajshahi",
+        "Sylhet"
+      ],
+      "years": [
+        2019,
+        2020,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "FIN2-01",
+          "similarity": 0.222
+        },
+        {
+          "id": "FIN2-02",
+          "similarity": 0.185
+        },
+        {
+          "id": "ACC1-03",
+          "similarity": 0.159
+        }
+      ]
+    },
+    {
+      "id": "ACC2-02",
+      "subject": "Accounting",
+      "subject_bn": "হিসাববিজ্ঞান",
+      "paper": "2nd",
+      "type": "CQ",
+      "topic": "সমহার, অধিহার ও অবহারে শেয়ার ইস্যু জাবেদা",
+      "chapter": "অধ্যায় ৪: যৌথ মূলধনী কোম্পানির মূলধন (শেয়ার ইস্যু)",
+      "repeat_count": 7,
+      "board_count": 5,
+      "college_count": 2,
+      "recent_2y_hits": 3,
+      "repeat_score": 64,
+      "tier": "HIGH",
+      "boards": [
+        "Cumilla",
+        "Dhaka",
+        "Jashore",
+        "Rajshahi",
+        "Sylhet"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "ACC2-01",
+          "similarity": 0.162
+        },
+        {
+          "id": "ACC1-01",
+          "similarity": 0.09
+        },
+        {
+          "id": "ACC2-05",
+          "similarity": 0.081
+        }
+      ]
+    },
+    {
+      "id": "ACC1-04",
+      "subject": "Accounting",
+      "subject_bn": "হিসাববিজ্ঞান",
+      "paper": "1st",
+      "type": "MCQ",
+      "topic": "হিসাব সমীকরণ (A = L + E) টেবুলার বিবরণী",
+      "chapter": "অধ্যায় ১ ও ২: হিসাববিজ্ঞান পরিচিতি ও হিসাবের বইসমূহ",
+      "repeat_count": 7,
+      "board_count": 5,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 62,
+      "tier": "HIGH",
+      "boards": [
+        "Barishal",
+        "Cumilla",
+        "Dhaka",
+        "Mymensingh",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": []
+    },
+    {
+      "id": "MKT2-02",
+      "subject": "Marketing",
+      "subject_bn": "উৎপাদন ব্যবস্থাপনা ও বিপণন",
+      "paper": "2nd",
+      "type": "CQ",
+      "topic": "পণ্য জীবনচক্রের ৪ স্তর (সূচনা, প্রবৃদ্ধি, পূর্ণতা, পতন)",
+      "chapter": "অধ্যায় ৫ ও ৮: পণ্য জীবনচক্র ও বিক্রয় প্রসার",
+      "repeat_count": 6,
+      "board_count": 5,
+      "college_count": 2,
+      "recent_2y_hits": 3,
+      "repeat_score": 59,
+      "tier": "MEDIUM",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Rajshahi",
+        "Sylhet"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "MKT2-01",
+          "similarity": 0.172
+        },
+        {
+          "id": "FIN1-04",
+          "similarity": 0.101
+        }
+      ]
+    },
+    {
+      "id": "FIN2-02",
+      "subject": "Finance",
+      "subject_bn": "ফিন্যান্স, ব্যাংকিং ও বিমা",
+      "paper": "2nd",
+      "type": "CQ",
+      "topic": "চেকের প্রকারভেদ (দাগকাটা চেক) ও চেক প্রত্যাখ্যানের কারণ",
+      "chapter": "অধ্যায় ৬: চেক, বিনিময় বিল ও অঙ্গীকারপত্র",
+      "repeat_count": 6,
+      "board_count": 5,
+      "college_count": 2,
+      "recent_2y_hits": 3,
+      "repeat_score": 58,
+      "tier": "MEDIUM",
+      "boards": [
+        "Barishal",
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Jashore"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "ACC1-02",
+          "similarity": 0.185
+        }
+      ]
+    },
+    {
+      "id": "ACC1-05",
+      "subject": "Accounting",
+      "subject_bn": "হিসাববিজ্ঞান",
+      "paper": "1st",
+      "type": "CQ",
+      "topic": "১০ ঘরবিশিষ্ট কার্যপত্র ও সমাপনী দাখিলা",
+      "chapter": "অধ্যায় ৭: কার্যপত্র",
+      "repeat_count": 6,
+      "board_count": 5,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 57,
+      "tier": "MEDIUM",
+      "boards": [
+        "Chattogram",
+        "Dhaka",
+        "Dinajpur",
+        "Rajshahi",
+        "Sylhet"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "ACC1-06",
+          "similarity": 0.263
+        },
+        {
+          "id": "ACC1-01",
+          "similarity": 0.254
+        },
+        {
+          "id": "ACC2-01",
+          "similarity": 0.197
+        }
+      ]
+    },
+    {
+      "id": "ACC2-04",
+      "subject": "Accounting",
+      "subject_bn": "হিসাববিজ্ঞান",
+      "paper": "2nd",
+      "type": "CQ",
+      "topic": "মুখ্য ব্যয়, কারখানা ব্যয়, উৎপাদন ব্যয় বিবরণী",
+      "chapter": "অধ্যায় ৭: উৎপাদন ব্যয় হিসাববিজ্ঞান",
+      "repeat_count": 6,
+      "board_count": 5,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 57,
+      "tier": "MEDIUM",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Dinajpur",
+        "Sylhet"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "MKT1-02",
+          "similarity": 0.353
+        },
+        {
+          "id": "FIN1-04",
+          "similarity": 0.287
+        }
+      ]
+    },
+    {
+      "id": "ACC2-05",
+      "subject": "Accounting",
+      "subject_bn": "হিসাববিজ্ঞান",
+      "paper": "2nd",
+      "type": "CQ",
+      "topic": "FIFO ও ভারযুক্ত গড় পদ্ধতিতে মাল খতিয়ান",
+      "chapter": "অধ্যায় ৮: মজুদ পণ্যের হিসাবরক্ষণ পদ্ধতি",
+      "repeat_count": 6,
+      "board_count": 5,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 57,
+      "tier": "MEDIUM",
+      "boards": [
+        "Cumilla",
+        "Dhaka",
+        "Jashore",
+        "Rajshahi",
+        "Sylhet"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "FIN1-04",
+          "similarity": 0.094
+        },
+        {
+          "id": "ACC2-02",
+          "similarity": 0.081
+        }
+      ]
+    },
+    {
+      "id": "MGT2-02",
+      "subject": "Management",
+      "subject_bn": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা",
+      "paper": "2nd",
+      "type": "CQ",
+      "topic": "গণতান্ত্রিক, স্বৈরতান্ত্রিক ও মুক্ত/লাগামহীন নেতৃত্ব",
+      "chapter": "অধ্যায় ৬: নেতৃত্ব",
+      "repeat_count": 6,
+      "board_count": 5,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 57,
+      "tier": "MEDIUM",
+      "boards": [
+        "Cumilla",
+        "Dhaka",
+        "Dinajpur",
+        "Rajshahi",
+        "Sylhet"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": []
+    },
+    {
+      "id": "ACC1-03",
+      "subject": "Accounting",
+      "subject_bn": "হিসাববিজ্ঞান",
+      "paper": "1st",
+      "type": "CQ",
+      "topic": "সরলরৈখিক ও ক্রমহ্রাসমান জের পদ্ধতিতে অবচয়",
+      "chapter": "অধ্যায় ৮: দৃশ্যমান ও অদৃশ্যমান সম্পদের হিসাবরক্ষণ",
+      "repeat_count": 6,
+      "board_count": 4,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 55,
+      "tier": "MEDIUM",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Jashore"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "ACC1-02",
+          "similarity": 0.159
+        },
+        {
+          "id": "FIN1-02",
+          "similarity": 0.087
+        },
+        {
+          "id": "ACC1-01",
+          "similarity": 0.085
+        }
+      ]
+    },
+    {
+      "id": "ACC1-06",
+      "subject": "Accounting",
+      "subject_bn": "হিসাববিজ্ঞান",
+      "paper": "1st",
+      "type": "MCQ",
+      "topic": "অশুদ্ধ রেওয়ামিল ও কোন দফা রেওয়ামিলে আসে না",
+      "chapter": "অধ্যায় ৪: রেওয়ামিল",
+      "repeat_count": 6,
+      "board_count": 4,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 55,
+      "tier": "MEDIUM",
+      "boards": [
+        "Cumilla",
+        "Dhaka",
+        "Jashore",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2023,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "ACC1-05",
+          "similarity": 0.263
+        },
+        {
+          "id": "ACC1-01",
+          "similarity": 0.112
+        }
+      ]
+    },
+    {
+      "id": "FIN1-04",
+      "subject": "Finance",
+      "subject_bn": "ফিন্যান্স, ব্যাংকিং ও বিমা",
+      "paper": "1st",
+      "type": "CQ",
+      "topic": "ঋণ, অগ্রাধিকার ও সাধারণ শেয়ারের ব্যয় এবং WACC",
+      "chapter": "অধ্যায় ৭: মূলধন ব্যয়",
+      "repeat_count": 6,
+      "board_count": 4,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 55,
+      "tier": "MEDIUM",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Jashore"
+      ],
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "ACC2-04",
+          "similarity": 0.287
+        },
+        {
+          "id": "FIN1-02",
+          "similarity": 0.114
+        },
+        {
+          "id": "ACC2-03",
+          "similarity": 0.11
+        }
+      ]
+    },
+    {
+      "id": "FIN1-05",
+      "subject": "Finance",
+      "subject_bn": "ফিন্যান্স, ব্যাংকিং ও বিমা",
+      "paper": "1st",
+      "type": "MCQ",
+      "topic": "মুনাফা সর্বাধিকীকরণ বনাম সম্পদ সর্বাধিকীকরণ",
+      "chapter": "অধ্যায় ৩ ও ১: অর্থায়নের লক্ষ্য ও মূলনীতি",
+      "repeat_count": 6,
+      "board_count": 4,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 55,
+      "tier": "MEDIUM",
+      "boards": [
+        "Barishal",
+        "Cumilla",
+        "Dhaka",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": []
+    },
+    {
+      "id": "FIN2-03",
+      "subject": "Finance",
+      "subject_bn": "ফিন্যান্স, ব্যাংকিং ও বিমা",
+      "paper": "2nd",
+      "type": "MCQ",
+      "topic": "জীবন বিমার প্রকারভেদ (আজীবন, মেয়াদী) ও ক্ষতিপূরণের চুক্তি নয়",
+      "chapter": "অধ্যায় ১১: জীবন বিমা",
+      "repeat_count": 6,
+      "board_count": 4,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 55,
+      "tier": "MEDIUM",
+      "boards": [
+        "Cumilla",
+        "Dhaka",
+        "Rajshahi",
+        "Sylhet"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": []
+    },
+    {
+      "id": "MGT1-01",
+      "subject": "Management",
+      "subject_bn": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা",
+      "paper": "1st",
+      "type": "CQ",
+      "topic": "অংশীদারি চুক্তিপত্রের গুরুত্ব ও অংশীদারদের প্রকারভেদ",
+      "chapter": "অধ্যায় ৪: অংশীদারি ব্যবসায়",
+      "repeat_count": 6,
+      "board_count": 4,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 55,
+      "tier": "MEDIUM",
+      "boards": [
+        "Cumilla",
+        "Dhaka",
+        "Jashore",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2020,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": []
+    },
+    {
+      "id": "MGT1-03",
+      "subject": "Management",
+      "subject_bn": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা",
+      "paper": "1st",
+      "type": "MCQ",
+      "topic": "অর্থনৈতিক, রাজনৈতিক, সামাজিক ও আইনগত পরিবেশের প্রভাব",
+      "chapter": "অধ্যায় ২: ব্যবসায় পরিবেশ",
+      "repeat_count": 6,
+      "board_count": 4,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 55,
+      "tier": "MEDIUM",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Dinajpur"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "MKT1-02",
+          "similarity": 0.091
+        }
+      ]
+    },
+    {
+      "id": "MKT1-01",
+      "subject": "Marketing",
+      "subject_bn": "উৎপাদন ব্যবস্থাপনা ও বিপণন",
+      "paper": "1st",
+      "type": "CQ",
+      "topic": "উৎপাদনের উপযোগ সৃষ্টি (রূপগত, স্থানগত, সময়গত, স্বত্বগত, সেবাগত)",
+      "chapter": "অধ্যায় ১ ও ২: উৎপাদন ও উৎপাদনের উপকরণ",
+      "repeat_count": 6,
+      "board_count": 4,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 55,
+      "tier": "MEDIUM",
+      "boards": [
+        "Chattogram",
+        "Cumilla",
+        "Dhaka",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2020,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": []
+    },
+    {
+      "id": "ICT-02",
+      "subject": "ICT",
+      "subject_bn": "তথ্য ও যোগাযোগ প্রযুক্তি",
+      "paper": "Single",
+      "type": "CQ",
+      "topic": "HTML টেবিল/লিংক কোড এবং C লুপ (for/while) দিয়ে ধারা যোগফল",
+      "chapter": "অধ্যায় ৪ ও ৫: HTML ওয়েব ডিজাইন ও C প্রোগ্রামিং",
+      "repeat_count": 6,
+      "board_count": 4,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 55,
+      "tier": "MEDIUM",
+      "boards": [
+        "Cumilla",
+        "Dhaka",
+        "Jashore",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": []
+    },
+    {
+      "id": "ENG-01",
+      "subject": "English",
+      "subject_bn": "ইংরেজি",
+      "paper": "2nd",
+      "type": "CQ",
+      "topic": "Right Form of Verbs, Modifiers, Connectors, Narration",
+      "chapter": "Grammar (60 Marks) & Composition (40 Marks)",
+      "repeat_count": 6,
+      "board_count": 4,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 55,
+      "tier": "MEDIUM",
+      "boards": [
+        "Cumilla",
+        "Dhaka",
+        "Jashore",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2020,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": []
+    },
+    {
+      "id": "BAN-01",
+      "subject": "Bangla",
+      "subject_bn": "বাংলা",
+      "paper": "1st",
+      "type": "CQ",
+      "topic": "পৌনঃপুনিক বোর্ড সৃজনশীল প্যাটার্ন",
+      "chapter": "গদ্য ও সহপাঠ (অপরিচিতা, সিরাজউদ্দৌলা, লালসালু)",
+      "repeat_count": 6,
+      "board_count": 3,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 53,
+      "tier": "MEDIUM",
+      "boards": [
+        "Cumilla",
+        "Dhaka",
+        "Rajshahi"
+      ],
+      "years": [
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": []
+    },
+    {
+      "id": "MKT1-02",
+      "subject": "Marketing",
+      "subject_bn": "উৎপাদন ব্যবস্থাপনা ও বিপণন",
+      "paper": "1st",
+      "type": "MCQ",
+      "topic": "কাম্য উৎপাদন মাত্রা ও ব্যবসায় অবস্থানের প্রভাবক",
+      "chapter": "অধ্যায় ৫ ও ৯: উৎপাদন মাত্রা ও ব্যবসায় অবস্থান",
+      "repeat_count": 5,
+      "board_count": 4,
+      "college_count": 2,
+      "recent_2y_hits": 2,
+      "repeat_score": 50,
+      "tier": "MEDIUM",
+      "boards": [
+        "Cumilla",
+        "Dhaka",
+        "Rajshahi",
+        "Sylhet"
+      ],
+      "years": [
+        2020,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "related_patterns": [
+        {
+          "id": "ACC2-04",
+          "similarity": 0.353
+        },
+        {
+          "id": "FIN1-04",
+          "similarity": 0.097
+        },
+        {
+          "id": "MGT1-03",
+          "similarity": 0.091
+        }
+      ]
+    }
+  ]
+}

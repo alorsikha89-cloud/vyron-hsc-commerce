@@ -1,0 +1,8 @@
+android/build/
+*.jks
+*.keystore
+dist/
+engine/vyron_fast_engine
+__pycache__/
+*.pyc
+.DS_Store

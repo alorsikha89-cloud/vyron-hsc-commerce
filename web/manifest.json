@@ -1,0 +1,10 @@
+{
+  "name": "Vyron — HSC Commerce AI",
+  "short_name": "Vyron",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1117",
+  "theme_color": "#0f766e",
+  "orientation": "portrait-primary",
+  "description": "Offline & online HSC Business Studies (Commerce) study AI, board repeat analyzer (2019-2025), and daily 7:00 alarm."
+}

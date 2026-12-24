@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="description" content="Vyron — HSC Business Studies (Commerce) Offline & Online AI Study Assistant, 2019-2025 Board Pattern Analyzer, Question Bank, and Daily 7:00 Alarm." />
+  <title>Vyron — HSC Commerce Study AI</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --sidebar: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0f766e;
+      --accent-hover: #0d9488;
+      --accent-soft: #e6f4f1;
+      --accent-text: #ffffff;
+      --crit: #b91c1c;
+      --crit-bg: #fee2e2;
+      --high: #b45309;
+      --high-bg: #fef3c7;
+      --med: #0f766e;
+      --med-bg: #ccfbf1;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --radius: 14px;
+      --nav-h: 64px;
+      --side-w: 236px;
+    }
+
+    html.dark {
+      --bg: #0b1117;
+      --surface: #111922;
+      --surface-2: #16202b;
+      --sidebar: #0e151d;
+      --border: #22303f;
+      --text: #e6edf3;
+      --muted: #8fa0b2;
+      --accent: #14b8a6;
+      --accent-hover: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --accent-text: #042f2e;
+      --crit: #fca5a5;
+      --crit-bg: rgba(185, 28, 28, 0.25);
+      --high: #fcd34d;
+      --high-bg: rgba(180, 83, 9, 0.25);
+      --med: #5eead4;
+      --med-bg: rgba(20, 184, 166, 0.18);
+      --ok: #86efac;
+      --ok-bg: rgba(21, 128, 61, 0.25);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+      background: var(--bg); color: var(--text);
+      height: 100%; overflow: hidden;
+      font-size: 14px; line-height: 1.5;
+    }
+
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Layout Shell */
+    .app { display: flex; height: 100%; width: 100%; overflow: hidden; }
+
+    .sidebar {
+      width: var(--side-w); flex-shrink: 0;
+      background: var(--sidebar); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; padding: 16px 12px; gap: 10px;
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 8px 14px; border-bottom: 1px solid var(--border);
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--accent); color: var(--accent-text);
+      display: grid; place-items: center; font-weight: 800; font-size: 16px;
+      letter-spacing: -0.02em; flex-shrink: 0;
+    }
+    .brand-title { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .nav-btn {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; border: 0; background: transparent; color: var(--muted);
+      padding: 10px 12px; border-radius: 10px; cursor: pointer;
+      font-weight: 500; text-align: left; transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+    .side-footer {
+      border-top: 1px solid var(--border); padding-top: 12px;
+      display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--muted);
+    }
+    .status-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 4px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--ok); }
+    .dot.off { background: var(--high); }
+
+    /* Main Column */
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100%; }
+
+    .topbar {
+      height: 54px; flex-shrink: 0; background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; gap: 10px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mobile-logo { display: none; width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-text); font-weight: 800; place-items: center; font-size: 14px; flex-shrink: 0; }
+    .page-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      white-space: nowrap;
+    }
+    .pill.live { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+    .pill.alarm { color: var(--accent); background: var(--accent-soft); border-color: transparent; cursor: pointer; }
+
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: grid; place-items: center; cursor: pointer; color: var(--text);
+    }
+    .icon-btn:hover { background: var(--surface-2); }
+    .icon-btn svg { width: 16px; height: 16px; }
+
+    /* Views */
+    .views { flex: 1; position: relative; min-height: 0; overflow: hidden; }
+    .view {
+      display: none; height: 100%; overflow-y: auto;
+      padding: 16px; -webkit-overflow-scrolling: touch;
+    }
+    .view.active { display: block; }
+    .view.chat-view.active { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+
+    .container { max-width: 980px; margin: 0 auto; width: 100%; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);
+    }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+
+    .stat-card { padding: 12px 14px; }
+    .stat-label { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .stat-val { font-size: 21px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-bottom: 12px;
+    }
+    .input, .select, .textarea {
+      border: 1px solid var(--border); background: var(--surface);
+      border-radius: 10px; padding: 8px 11px; outline: none;
+      transition: border-color 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+    .grow { flex: 1; min-width: 150px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 8px 13px; border-radius: 10px; font-weight: 600; font-size: 12.5px;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .btn.primary:hover { background: var(--accent-hover); }
+    .btn.sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 8px;
+      border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap;
+    }
+    .badge.crit { background: var(--crit-bg); color: var(--crit); }
+    .badge.high { background: var(--high-bg); color: var(--high); }
+    .badge.med { background: var(--med-bg); color: var(--med); }
+    .badge.neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+
+    /* Chat View */
+    .chat-toolbar {
+      padding: 8px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; flex: 1; min-width: 0; }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; white-space: nowrap;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    .chat-messages {
+      flex: 1; overflow-y: auto; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .msg-wrap { max-width: 820px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; }
+    .msg {
+      max-width: 86%; padding: 11px 14px; border-radius: 14px;
+      white-space: pre-wrap; word-wrap: break-word; line-height: 1.55; font-size: 13.5px;
+    }
+    .msg.user {
+      align-self: flex-end; background: var(--accent); color: var(--accent-text);
+      border-bottom-right-radius: 4px; font-weight: 500;
+    }
+    .msg.ai {
+      align-self: flex-start; background: var(--surface); border: 1px solid var(--border);
+      border-bottom-left-radius: 4px; box-shadow: var(--shadow);
+    }
+    .msg-meta { font-size: 10.5px; color: var(--muted); margin-top: 4px; display: flex; gap: 8px; align-items: center; }
+    .msg.user + .msg-meta { align-self: flex-end; }
+
+    .chat-empty {
+      max-width: 680px; margin: 18px auto; width: 100%;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .quick-card {
+      border: 1px solid var(--border); background: var(--surface);
+      border-radius: 12px; padding: 11px 13px; text-align: left; cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .quick-card:hover { border-color: var(--accent); }
+    .quick-title { font-weight: 600; font-size: 13px; }
+    .quick-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .chat-composer {
+      padding: 10px 14px 12px; border-top: 1px solid var(--border); background: var(--surface);
+      flex-shrink: 0;
+    }
+    .composer-inner {
+      max-width: 820px; margin: 0 auto; display: flex; gap: 8px; align-items: flex-end;
+    }
+    .composer-input {
+      flex: 1; resize: none; min-height: 42px; max-height: 110px;
+      padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); outline: none;
+    }
+    .composer-input:focus { border-color: var(--accent); background: var(--surface); }
+
+    /* Charts & Bars */
+    .bar-track {
+      height: 7px; background: var(--surface-2); border-radius: 999px;
+      overflow: hidden; border: 1px solid var(--border);
+    }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .bar-fill.crit { background: #dc2626; }
+    .bar-fill.high { background: #d97706; }
+
+    .year-chart {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+      align-items: end; height: 110px; padding-top: 14px;
+    }
+    .y-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .y-bar { width: 100%; max-width: 36px; border-radius: 6px 6px 2px 2px; background: var(--accent); min-height: 6px; }
+    .y-num { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .y-lbl { font-size: 11px; font-weight: 600; color: var(--muted); }
+
+    .board-row { display: grid; grid-template-columns: 92px 1fr 34px; gap: 8px; align-items: center; font-size: 12.5px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+
+    /* Question Card */
+    .q-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .q-title { font-weight: 700; font-size: 14px; line-height: 1.35; }
+    .q-body { margin-top: 8px; color: var(--text); font-size: 13.5px; }
+    .q-sol {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: var(--accent-soft); border: 1px solid var(--border);
+      font-size: 13px; display: none;
+    }
+    .q-sol.open { display: block; }
+    .q-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 580px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 11.5px; color: var(--muted); font-weight: 600; background: var(--surface-2); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Toggle Switch */
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: var(--border); border-radius: 999px; transition: 0.2s;
+    }
+    .slider::before {
+      content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%; transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    /* Code box */
+    pre.code {
+      margin: 8px 0 0; padding: 12px; border-radius: 10px;
+      background: #0f172a; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; line-height: 1.5; overflow-x: auto; max-height: 260px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center;
+      z-index: 60; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field .input, .field .select, .field .textarea { width: 100%; }
+
+    /* Toast / Alarm Banner */
+    .toast {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      background: var(--text); color: var(--bg); padding: 9px 16px;
+      border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      z-index: 80; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+    }
+    .toast.show { display: block; }
+
+    /* Mobile Bottom Nav */
+    .bottom-nav {
+      display: none; height: var(--nav-h); flex-shrink: 0;
+      background: var(--surface); border-top: 1px solid var(--border);
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .bnav-btn {
+      border: 0; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 4px 2px;
+    }
+    .bnav-btn svg { width: 19px; height: 19px; }
+    .bnav-btn.active { color: var(--accent); }
+
+    @media (max-width: 859px) {
+      .sidebar { display: none; }
+      .mobile-logo { display: grid; }
+      .bottom-nav { display: grid; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .quick-grid { grid-template-columns: 1fr; }
+      .msg { max-width: 93%; }
+      .pill.hide-sm { display: none; }
+      .view { padding: 12px; }
+    }
+
+    .calc-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+    .calc-tabs .btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .result-box {
+      margin-top: 10px; padding: 11px 13px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-weight: 600; font-size: 13px; white-space: pre-line;
+    }
+    .source-card { display: flex; flex-direction: column; gap: 6px; justify-content: space-between; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .h2 { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">V</div>
+        <div>
+          <div class="brand-title">Vyron</div>
+          <div class="brand-sub">HSC Commerce Only</div>
+        </div>
+      </div>
+      <nav class="nav-list" id="sideNav">
+        <button class="nav-btn active" data-view="chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          চ্যাট (AI)
+        </button>
+        <button class="nav-btn" data-view="radar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          রিপিট ও প্যাটার্ন
+        </button>
+        <button class="nav-btn" data-view="bank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          প্রশ্ন ব্যাংক
+        </button>
+        <button class="nav-btn" data-view="sources">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          সিলেবাস ও সোর্স
+        </button>
+        <button class="nav-btn" data-view="tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+          অ্যালার্ম ও টুলস
+        </button>
+      </nav>
+      <div class="side-footer">
+        <div class="status-row">
+          <span><span class="dot" id="netDotSide"></span> <span id="netLabelSide">Offline Ready</span></span>
+          <span id="alarmSideTxt">07:00</span>
+        </div>
+        <div class="status-row">
+          <span>2019–2025 Index</span>
+          <span id="clusterSideCount">33</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-logo">V</div>
+          <div class="page-title" id="pageTitle">Vyron · চ্যাট</div>
+        </div>
+        <div class="topbar-right">
+          <span class="pill live" id="netBadge"><span class="dot" id="netDot"></span> <span id="netLabel">Offline Ready</span></span>
+          <button class="pill alarm" id="alarmHeaderBtn" title="Daily Alarm">
+            <span id="alarmBadgeText">7:00 ON</span>
+          </button>
+          <button class="icon-btn" id="themeBtn" title="Theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="views">
+        <!-- 1. CHAT VIEW -->
+        <section class="view chat-view active" id="view-chat">
+          <div class="chat-toolbar">
+            <div class="chip-row" id="chatChips">
+              <button class="chip" data-q="হাই রিপিট প্রশ্ন কোনগুলো">হাই-রিপিট প্রশ্ন</button>
+              <button class="chip" data-q="হিসাববিজ্ঞান ১ম ও ২য় পত্র গুরুত্বপূর্ণ অধ্যায় ও সূত্র">হিসাববিজ্ঞান সূত্র</button>
+              <button class="chip" data-q="ফিন্যান্স অর্থের সময়মূল্য ও NPV সূত্র">ফিন্যান্স সূত্র</button>
+              <button class="chip" data-q="ব্যবসায় সংগঠন ফেয়লের ১৪ নীতি">ফেয়লের ১৪ নীতি</button>
+              <button class="chip" data-q="নম্বর বণ্টন দেখাও">নম্বর বণ্টন</button>
+              <button class="chip" data-q="ডেইলি রুটিন ৭টা থেকে">রুটিন ৭:০০</button>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button class="btn sm" id="aiModeBtn">Mode: Offline</button>
+              <button class="btn sm" id="clearChatBtn">Clear</button>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages"></div>
+
+          <div class="chat-composer">
+            <div class="composer-inner">
+              <textarea id="chatInput" class="composer-input" rows="1" placeholder="প্রশ্ন, অধ্যায়, বোর্ড-সাল বা সূত্র লিখো (বাংলা / Banglish / English)..."></textarea>
+              <button class="btn primary" id="sendBtn" style="height:42px;padding:0 16px;">পাঠাও</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. REPEAT RADAR VIEW -->
+        <section class="view" id="view-radar">
+          <div class="container stack">
+            <div class="grid-4" id="radarStats"></div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="h2">২০১৯–২০২৫ বোর্ড প্রশ্নের ধারাবাহিকতা</div>
+                <div class="year-chart" id="yearChart"></div>
+              </div>
+              <div class="card">
+                <div class="h2">বোর্ডভিত্তিক রিপিট ফ্রিকোয়েন্সি</div>
+                <div class="stack" style="gap:7px;" id="boardChart"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="toolbar">
+                <select class="select" id="radarSubject">
+                  <option value="ALL">সকল বিষয় (Commerce)</option>
+                  <option value="Accounting">হিসাববিজ্ঞান</option>
+                  <option value="Finance">ফিন্যান্স, ব্যাংকিং ও বিমা</option>
+                  <option value="Management">ব্যবসায় সংগঠন ও ব্যবস্থাপনা</option>
+                  <option value="Marketing">উৎপাদন ব্যবস্থাপনা ও বিপণন</option>
+                  <option value="ICT">তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</option>
+                  <option value="Bangla">বাংলা</option>
+                  <option value="English">ইংরেজি</option>
+                </select>
+                <select class="select" id="radarPaper">
+                  <option value="ALL">১ম + ২য় পত্র</option>
+                  <option value="1st">১ম পত্র</option>
+                  <option value="2nd">২য় পত্র</option>
+                  <option value="Single">একক পত্র</option>
+                </select>
+                <select class="select" id="radarSort">
+                  <option value="score">রিপিট স্কোর অনুযায়ী</option>
+                  <option value="count">মোট বোর্ড সংখ্যা অনুযায়ী</option>
+                </select>
+              </div>
+              <div class="stack" id="radarList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. QUESTION BANK VIEW -->
+        <section class="view" id="view-bank">
+          <div class="container stack">
+            <div class="card">
+              <div class="toolbar" style="margin-bottom:0;">
+                <input class="input grow" id="bankSearch" placeholder="বিষয়, অধ্যায়, বোর্ড, সাল বা কীওয়ার্ড খুঁজো..." />
+                <select class="select" id="bankSubject">
+                  <option value="ALL">সকল বিষয়</option>
+                  <option value="Accounting">হিসাববিজ্ঞান</option>
+                  <option value="Finance">ফিন্যান্স, ব্যাংকিং ও বিমা</option>
+                  <option value="Management">ব্যবসায় সংগঠন ও ব্যবস্থাপনা</option>
+                  <option value="Marketing">উৎপাদন ব্যবস্থাপনা ও বিপণন</option>
+                  <option value="ICT">ICT</option>
+                  <option value="Bangla">বাংলা</option>
+                  <option value="English">ইংরেজি</option>
+                </select>
+                <select class="select" id="bankType">
+                  <option value="ALL">CQ + MCQ</option>
+                  <option value="CQ">CQ (সৃজনশীল)</option>
+                  <option value="MCQ">MCQ (বহুনির্বাচনী)</option>
+                </select>
+                <select class="select" id="bankBoard">
+                  <option value="ALL">সকল বোর্ড</option>
+                </select>
+                <button class="btn primary" id="addQuestionBtn">+ প্রশ্ন যোগ</button>
+              </div>
+            </div>
+            <div class="row-between muted" style="padding:0 2px;">
+              <span id="bankCount">0 প্রশ্ন</span>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="onlySavedChk" /> শুধু বুকমার্ক
+              </label>
+            </div>
+            <div class="stack" id="bankList"></div>
+          </div>
+        </section>
+
+        <!-- 4. SYLLABUS & SOURCES VIEW -->
+        <section class="view" id="view-sources">
+          <div class="container stack">
+            <div class="card">
+              <div class="h2">HSC ব্যবসায় শিক্ষা (Commerce) — নম্বর বণ্টন ও পাস নম্বর</div>
+              <div class="table-wrap">
+                <table id="marksTable">
+                  <thead>
+                    <tr>
+                      <th>বিষয়</th>
+                      <th>কোড</th>
+                      <th class="num">CQ</th>
+                      <th class="num">MCQ</th>
+                      <th class="num">ব্যবহারিক</th>
+                      <th class="num">মোট</th>
+                      <th class="num">পাস</th>
+                      <th>নোট</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="h2">অফিশিয়াল বোর্ড, সিলেবাস ও প্রশ্নব্যাংক সোর্স</div>
+              <div class="grid-2" id="sourcesGrid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. ALARM & TOOLS VIEW -->
+        <section class="view" id="view-tools">
+          <div class="container stack">
+            <!-- Daily 7:00 Alarm -->
+            <div class="card">
+              <div class="row-between" style="margin-bottom:10px;">
+                <div>
+                  <div class="h2" style="margin:0;">দৈনিক অ্যালার্ম (প্রতিদিন ৭:০০)</div>
+                  <div class="muted" id="alarmEngineInfo">Native Android AlarmManager + Web Notification fallback</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="alarmToggle" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="toolbar" style="margin-bottom:8px;">
+                <input type="time" id="alarmTime" class="input" value="07:00" />
+                <input type="text" id="alarmLabel" class="input grow" value="Vyron · পড়াশোনার সময় (HSC Commerce)" />
+                <button class="btn primary" id="saveAlarmBtn">অ্যালার্ম সেভ করো</button>
+                <button class="btn" id="testAlarmBtn">টেস্ট সাউন্ড</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button class="btn sm preset-btn" data-t="07:00">07:00 AM (সকাল)</button>
+                <button class="btn sm preset-btn" data-t="19:00">07:00 PM (সন্ধ্যা)</button>
+                <button class="btn sm preset-btn" data-t="06:30">06:30 AM</button>
+                <button class="btn sm preset-btn" data-t="21:00">09:00 PM</button>
+              </div>
+              <div class="muted" id="alarmStatusLine" style="margin-top:8px;"></div>
+            </div>
+
+            <!-- Commerce Exam Calculators -->
+            <div class="card">
+              <div class="h2">Commerce দ্রুত ক্যালকুলেটর</div>
+              <div class="calc-tabs" id="calcTabs">
+                <button class="btn sm active" data-calc="tvm">FV / PV / EAR</button>
+                <button class="btn sm" data-calc="ratio">অনুপাত বিশ্লেষণ</button>
+                <button class="btn sm" data-calc="bep">Break-Even Point</button>
+                <button class="btn sm" data-calc="eq">হিসাব সমীকরণ</button>
+              </div>
+              <div id="calcBody"></div>
+            </div>
+
+            <!-- Duplicate Pattern Checker -->
+            <div class="card">
+              <div class="h2">প্রশ্ন রিপিট / মিল যাচাইকারী (Jaccard Trigram Engine)</div>
+              <div class="grid-2">
+                <textarea id="simA" class="textarea" rows="2" placeholder="প্রশ্ন ১ লিখো (যেমন: NPV ও PBP পদ্ধতিতে প্রকল্প নির্বাচন)..."></textarea>
+                <textarea id="simB" class="textarea" rows="2" placeholder="প্রশ্ন ২ লিখো (যেমন: প্রকল্প বাছাইয়ে PBP ও NPV নির্ণয়)..."></textarea>
+              </div>
+              <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <button class="btn primary sm" id="runSimBtn">মিল পরীক্ষা করো</button>
+                <span class="muted" id="simOut"></span>
+              </div>
+            </div>
+
+            <!-- Python & C++ Code Engine Reference -->
+            <div class="card">
+              <div class="row-between">
+                <div>
+                  <div class="h2" style="margin:0;">Vyron Python & C++17 Engine</div>
+                  <div class="muted" id="engineMeta">TF-IDF + Cosine Similarity (Python) · BM25 + Inverted Index (C++17)</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn sm" id="showPyBtn">Python কোড</button>
+                  <button class="btn sm" id="showCppBtn">C++17 কোড</button>
+                </div>
+              </div>
+              <pre class="code" id="codePreview"></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Mobile Bottom Nav -->
+      <nav class="bottom-nav" id="bottomNav">
+        <button class="bnav-btn active" data-view="chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          চ্যাট
+        </button>
+        <button class="bnav-btn" data-view="radar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          রিপিট
+        </button>
+        <button class="bnav-btn" data-view="bank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          প্রশ্ন
+        </button>
+        <button class="bnav-btn" data-view="sources">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          সোর্স
+        </button>
+        <button class="bnav-btn" data-view="tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+          অ্যালার্ম
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Add Question Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <div class="modal-head">
+        <strong>নতুন প্রশ্ন যোগ করো (Offline DB)</strong>
+        <button class="btn sm" id="closeAddModal">বন্ধ</button>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>বিষয়</label>
+          <select id="nqSubj" class="select">
+            <option value="Accounting|হিসাববিজ্ঞান">হিসাববিজ্ঞান</option>
+            <option value="Finance|ফিন্যান্স, ব্যাংকিং ও বিমা">ফিন্যান্স, ব্যাংকিং ও বিমা</option>
+            <option value="Management|ব্যবসায় সংগঠন ও ব্যবস্থাপনা">ব্যবসায় সংগঠন ও ব্যবস্থাপনা</option>
+            <option value="Marketing|উৎপাদন ব্যবস্থাপনা ও বিপণন">উৎপাদন ব্যবস্থাপনা ও বিপণন</option>
+            <option value="ICT|তথ্য ও যোগাযোগ প্রযুক্তি">ICT</option>
+            <option value="Bangla|বাংলা">বাংলা</option>
+            <option value="English|ইংরেজি">ইংরেজি</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>পত্র / ধরন</label>
+          <div style="display:flex;gap:6px;">
+            <select id="nqPaper" class="select"><option>1st</option><option>2nd</option><option>Single</option></select>
+            <select id="nqType" class="select"><option>CQ</option><option>MCQ</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>বোর্ড / কলেজ</label><input id="nqBoard" class="input" placeholder="Dhaka 2025 / NDC" /></div>
+        <div class="field"><label>অধ্যায়</label><input id="nqChap" class="input" placeholder="অধ্যায় ৩: ..." /></div>
+      </div>
+      <div class="field"><label>টপিক</label><input id="nqTopic" class="input" placeholder="টপিকের সংক্ষিপ্ত শিরোনাম" /></div>
+      <div class="field"><label>প্রশ্ন</label><textarea id="nqPrompt" class="textarea" rows="2" placeholder="পূর্ণ প্রশ্ন লিখো..."></textarea></div>
+      <div class="field"><label>সমাধান / উত্তর</label><textarea id="nqSol" class="textarea" rows="2" placeholder="সমাধান বা সূত্র লিখো..."></textarea></div>
+      <button class="btn primary" id="saveNewQ">সেভ করো</button>
+    </div>
+  </div>
+
+  <!-- AI Mode Modal -->
+  <div class="modal-backdrop" id="aiModal">
+    <div class="modal">
+      <div class="modal-head">
+        <strong>AI ইঞ্জিন সেটিংস (Online / Offline)</strong>
+        <button class="btn sm" id="closeAiModal">বন্ধ</button>
+      </div>
+      <div class="field">
+        <label>মোড</label>
+        <select id="aiModeSelect" class="select">
+          <option value="offline">Offline Built-in Engine (ইন্টারনেট ছাড়াই)</option>
+          <option value="online">Online OpenAI-Compatible API (Offline Fallback সহ)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>API Endpoint (শুধু Online মোডে)</label>
+        <input id="aiEndpoint" class="input" placeholder="https://api.openai.com/v1/chat/completions" />
+      </div>
+      <div class="field">
+        <label>Model</label>
+        <input id="aiModel" class="input" placeholder="gpt-4o-mini" />
+      </div>
+      <div class="field">
+        <label>API Key (শুধু এই ডিভাইসেই সংরক্ষিত থাকে)</label>
+        <input id="aiKey" type="password" class="input" placeholder="sk-..." />
+      </div>
+      <button class="btn primary" id="saveAiBtn">সেটিংস সেভ করো</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.VYRON_DATA = __VYRON_DATA__;
+  </script>
+  <script>
+    (function () {
+      const DATA = window.VYRON_DATA;
+      const HAS_ANDROID = typeof window.VyronAndroid !== "undefined";
+      const LS = {
+        theme: "vyron_theme_v1",
+        chat: "vyron_chat_v1",
+        saved: "vyron_saved_v1",
+        customQ: "vyron_custom_q_v1",
+        alarm: "vyron_alarm_v1",
+        aiCfg: "vyron_ai_cfg_v1"
+      };
+
+      const PY_SNIPPET = `def score_repeat_probability(q, max_year=2025):
+    entries = q.get("boards_repeated", [])
+    years, boards = extract_years_and_boards(entries)
+    freq, board_spread = len(entries), len(boards)
+    recency = sum(math.exp(-0.22 * max(0, max_year - y)) for y in years)
+    recent_2y = sum(1 for y in years if y >= max_year - 1)
+    raw = (min(freq,10)*3.6 + min(board_spread,9)*2.4
+           + min(recency,6.0)*4.1 + min(len(q.get("college_refs",[])),4)*2.4
+           + (4.0 if recent_2y >= 2 else 0.0))
+    prob = min(97, max(48, round(raw)))
+    return prob, ("CRITICAL" if prob >= 76 else "HIGH" if prob >= 62 else "MEDIUM")`;
+
+      const CPP_SNIPPET = `double VyronFastEngine::bm25Score(size_t freq, double len,
+                                  double avgLen, double df, double N) {
+    const double k1 = 1.5, b = 0.75;
+    double idf = std::log((N - df + 0.5) / (df + 0.5) + 1.0);
+    double denom = freq + k1 * (1.0 - b + b * (len / avgLen));
+    return idf * (freq * (k1 + 1.0)) / denom;
+}
+// Build: g++ -O2 -std=c++17 vyron_fast_engine.cpp -o vyron_fast_engine
+// Benchmark: 33 clusters / 221 board hits -> 577 microseconds`;
+
+      // State helpers
+      const readJSON = (k, fallback) => {
+        try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }
+        catch { return fallback; }
+      };
+      const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+      let customQuestions = readJSON(LS.customQ, []);
+      let savedIds = new Set(readJSON(LS.saved, []));
+      let chatHistory = readJSON(LS.chat, []);
+      let alarmCfg = readJSON(LS.alarm, { enabled: true, time: "07:00", label: "Vyron · পড়াশোনার সময় (HSC Commerce)", lastFiredDay: "" });
+      let aiCfg = readJSON(LS.aiCfg, { mode: "offline", endpoint: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini", key: "" });
+
+      function allQuestions() {
+        return [...DATA.questions, ...customQuestions];
+      }
+
+      function computeScore(q) {
+        const entries = q.boards_repeated || [];
+        const years = [];
+        const boards = new Set();
+        entries.forEach(item => {
+          const p = String(item).trim().split(/\s+/);
+          if (p[0]) boards.add(p[0]);
+          const m = String(item).match(/20\d{2}/);
+          if (m) years.push(parseInt(m[0], 10));
+        });
+        const freq = entries.length;
+        const bCount = boards.size;
+        const cCount = (q.college_refs || []).length;
+        const recency = years.reduce((acc, y) => acc + Math.exp(-0.22 * Math.max(0, 2025 - y)), 0);
+        const recent2y = years.filter(y => y >= 2024).length;
+        const raw = Math.min(freq, 10) * 3.6 + Math.min(bCount, 9) * 2.4 + Math.min(recency, 6) * 4.1 + Math.min(cCount, 4) * 2.4 + (recent2y >= 2 ? 4 : 0);
+        const score = Math.min(97, Math.max(48, Math.round(raw)));
+        const tier = score >= 76 ? "CRITICAL" : score >= 62 ? "HIGH" : "MEDIUM";
+        return { score, tier, repeatCount: freq, boardCount: bCount, boards: Array.from(boards) };
+      }
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+      }
+
+      function openUrl(url) {
+        if (!url) return;
+        if (HAS_ANDROID && typeof window.VyronAndroid.openExternal === "function") {
+          window.VyronAndroid.openExternal(url);
+        } else {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+      }
+
+      // Theme
+      if (localStorage.getItem(LS.theme) === "dark") document.documentElement.classList.add("dark");
+      document.getElementById("themeBtn").onclick = () => {
+        document.documentElement.classList.toggle("dark");
+        localStorage.setItem(LS.theme, document.documentElement.classList.contains("dark") ? "dark" : "light");
+      };
+
+      // Online / Offline Indicator
+      function updateNetStatus() {
+        const online = HAS_ANDROID && window.VyronAndroid.isOnline ? window.VyronAndroid.isOnline() : navigator.onLine;
+        const lbl = online ? "Online + Offline" : "Offline Ready";
+        document.getElementById("netLabel").textContent = lbl;
+        document.getElementById("netLabelSide").textContent = lbl;
+        document.getElementById("netDot").classList.toggle("off", !online);
+        document.getElementById("netDotSide").classList.toggle("off", !online);
+      }
+      window.addEventListener("online", updateNetStatus);
+      window.addEventListener("offline", updateNetStatus);
+      updateNetStatus();
+
+      // View Switching
+      const VIEW_TITLES = {
+        chat: "Vyron · চ্যাট",
+        radar: "Vyron · রিপিট ও প্যাটার্ন",
+        bank: "Vyron · প্রশ্ন ব্যাংক",
+        sources: "Vyron · সিলেবাস ও সোর্স",
+        tools: "Vyron · অ্যালার্ম ও টুলস"
+      };
+      function switchView(v) {
+        document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+        document.getElementById("view-" + v).classList.add("active");
+        document.querySelectorAll("[data-view]").forEach(btn => btn.classList.toggle("active", btn.dataset.view === v));
+        document.getElementById("pageTitle").textContent = VIEW_TITLES[v] || "Vyron";
+        if (v === "radar") renderRadar();
+        if (v === "bank") renderBank();
+      }
+      document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+      document.getElementById("alarmHeaderBtn").onclick = () => switchView("tools");
+
+      // Banglish/Bangla/English tokenizer & similarity
+      function normTokens(str) {
+        const cleaned = String(str || "").toLowerCase()
+          .replace(/hisabbiggan|hisab/g, "হিসাববিজ্ঞান accounting ")
+          .replace(/finanace|finance|orthayon|ortha/g, "ফিন্যান্স finance ")
+          .replace(/bank/g, "ব্যাংক bank ")
+          .replace(/bima|insurance/g, "বিমা insurance ")
+          .replace(/bebosthapona|management|mgt/g, "ব্যবস্থাপনা management ")
+          .replace(/biponon|marketing|utpadon|mkt/g, "বিপণন উৎপাদন marketing ")
+          .replace(/porimap|shomoy|somoy|tvm/g, "অর্থের সময়মূল্য tvm ")
+          .replace(/onupat|ratio/g, "অনুপাত বিশ্লেষণ ratio ")
+          .replace(/obochoy|depreciation/g, "অবচয় depreciation ")
+          .replace(/arthik|biboroni|statement/g, "আর্থিক বিবরণী statement ")
+          .replace(/fayol|feyol/g, "হেনরি ফেয়ল ১৪টি নীতি ")
+          .replace(/maslow|maslo|presona/g, "মাসলো প্রেষণা ")
+          .replace(/bar bar|repeat|koto bar|common/g, "repeat রিপিট প্যাটার্ন ")
+          .replace(/mark|number|bonton|syllabus/g, "নম্বর বণ্টন সিলেবাস ")
+          .replace(/routine|alarm|7 ta|shat/g, "রুটিন অ্যালার্ম ৭:০০ ");
+        return (cleaned.match(/[\u0980-\u09FFa-z0-9]+/g) || []).filter(t => t.length > 1);
+      }
+
+      function jaccardTrigram(a, b) {
+        const grams = s => {
+          s = String(s || "").toLowerCase().trim().replace(/\s+/g, " ");
+          const set = new Set();
+          if (s.length < 3) { if (s) set.add(s); return set; }
+          for (let i = 0; i <= s.length - 3; i++) set.add(s.slice(i, i + 3));
+          return set;
+        };
+        const A = grams(a), B = grams(b);
+        if (!A.size || !B.size) return 0;
+        let inter = 0;
+        A.forEach(x => { if (B.has(x)) inter++; });
+        return inter / (A.size + B.size - inter);
+      }
+
+      // Live Math Evaluator in Chat
+      function trySolveMath(text) {
+        const t = text.toLowerCase().trim();
+        let m;
+        // FV <pv> <rate%> <years> [m]
+        if ((m = t.match(/fv\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)%?\s+(\d+(?:\.\d+)?)(?:\s+(\d+))?/i))) {
+          const pv = +m[1], r = +m[2] / 100, n = +m[3], comp = m[4] ? +m[4] : 1;
+          const fv = pv * Math.pow(1 + r / comp, n * comp);
+          return `FV হিসাব:\nসূত্র: FV = PV × (1 + i/m)^(n×m)\nPV = ${pv}, i = ${m[2]}%, n = ${n}, m = ${comp}\nউত্তর: FV = ${fv.toFixed(2)} টাকা`;
+        }
+        // PV <fv> <rate%> <years> [m]
+        if ((m = t.match(/pv\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)%?\s+(\d+(?:\.\d+)?)(?:\s+(\d+))?/i))) {
+          const fv = +m[1], r = +m[2] / 100, n = +m[3], comp = m[4] ? +m[4] : 1;
+          const pv = fv / Math.pow(1 + r / comp, n * comp);
+          return `PV হিসাব:\nসূত্র: PV = FV ÷ (1 + i/m)^(n×m)\nFV = ${fv}, i = ${m[2]}%, n = ${n}, m = ${comp}\nউত্তর: PV = ${pv.toFixed(2)} টাকা`;
+        }
+        // EAR <rate%> <m>
+        if ((m = t.match(/ear\s+(\d+(?:\.\d+)?)%?\s+(\d+)/i))) {
+          const r = +m[1] / 100, comp = +m[2];
+          const ear = (Math.pow(1 + r / comp, comp) - 1) * 100;
+          return `EAR (প্রকৃত সুদের হার):\nসূত্র: EAR = (1 + i/m)^m − 1\nনামমাত্র হার = ${m[1]}%, m = ${comp}\nউত্তর: EAR = ${ear.toFixed(2)}%`;
+        }
+        // BEP <FC> <SP> <VC>
+        if ((m = t.match(/bep\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)/i))) {
+          const fc = +m[1], sp = +m[2], vc = +m[3];
+          if (sp <= vc) return "বিক্রয়মূল্য (SP) পরিবর্তনশীল ব্যয়ের (VC) চেয়ে বেশি হতে হবে।";
+          const units = fc / (sp - vc);
+          return `Break-Even Point:\nসূত্র: BEP = স্থায়ী ব্যয় ÷ (একক বিক্রয়মূল্য − একক পরিবর্তনশীল ব্যয়)\nBEP = ${units.toFixed(2)} একক (${(units * sp).toFixed(2)} টাকা)`;
+        }
+        return null;
+      }
+
+      // Offline Smart Commerce AI Engine (ZERO greetings!)
+      function offlineReply(query) {
+        const mathAns = trySolveMath(query);
+        if (mathAns) return mathAns;
+
+        const qLow = query.toLowerCase();
+        const qs = allQuestions().map(q => ({ ...q, st: computeScore(q) }));
+
+        // Special intent: Top Repeat
+        if (/রিপিট|repeat|বার বার|bar bar|common|গুরুত্বপূর্ণ টপিক|suggestion|সাজেশন/.test(qLow) && !/হিসাব|finance|ফিন্যান্স|ব্যবস্থাপনা|বিপণন|ict|মার্কেটিং/.test(qLow)) {
+          const top = qs.sort((a, b) => b.st.score - a.st.score).slice(0, 7);
+          return "HSC Commerce — ২০১৯–২০২৫ সর্বাধিক রিপিট টপিক:\n\n" +
+            top.map((x, i) => `${i + 1}. [${x.st.score}% · ${x.st.tier}] ${x.subject_bn} (${x.paper}) — ${x.topic} (${x.st.repeatCount} বার বোর্ডে)`).join("\n") +
+            "\n\nকোনো নির্দিষ্ট টপিকের সমাধান চাইলে টপিকের নাম লিখো।";
+        }
+
+        // Special intent: Mark distribution / syllabus
+        if (/নম্বর বণ্টন|mark|syllabus|সিলেবাস|পাস নম্বর|বণ্টন/.test(qLow)) {
+          return "HSC ব্যবসায় শিক্ষা (Commerce) নম্বর বণ্টন (NCTB / BOU):\n\n" +
+            DATA.meta.mark_distribution.map(m =>
+              `• ${m.subject} (${m.code}): CQ ${m.cq} | MCQ ${m.mcq}${m.practical ? " | Prac " + m.practical : ""} | পাস ${m.pass}`
+            ).join("\n") +
+            "\n\nবিস্তারিত টেবিল দেখতে 'সিলেবাস ও সোর্স' ট্যাব খোলো।";
+        }
+
+        // Special intent: Daily 7:00 routine
+        if (/রুটিন|routine|৭টা|7 ta|পড়ার প্ল্যান|study plan|অ্যালার্ম|alarm/.test(qLow)) {
+          return "দৈনিক HSC Commerce পড়ার কাঠামো (৭:০০ অ্যালার্মসহ):\n" +
+            "• ০৭:০০ – ০৮:১৫ → হিসাববিজ্ঞান (১টি পূর্ণ CQ + সমন্বয় অনুশীলন)\n" +
+            "• ০৮:৩০ – ০৯:৩০ → ফিন্যান্স ১ম পত্র (অর্থের সময়মূল্য / NPV / অনুপাত অঙ্ক)\n" +
+            "• ১৬:৩০ – ১৭:৩০ → ব্যবস্থাপনা বা বিপণন (বোর্ড CQ উদ্দীপক + MCQ)\n" +
+            "• ১৯:৩০ – ২০:৩০ → ICT / বাংলা / ইংরেজি\n" +
+            "• ২০:৩০ – ২১:০০ → ভুল করা MCQ রিভিশন (Proyash / Test Paper)\n\n" +
+            `বর্তমান অ্যালার্ম: ${alarmCfg.time} (${alarmCfg.enabled ? "ON" : "OFF"}) — পরিবর্তন করতে 'অ্যালার্ম ও টুলস' ট্যাব ব্যবহার করো।`;
+        }
+
+        // Special intent: Sources
+        if (/সোর্স|source|nctb|bou|dshe|dhaka board|satt|somadhan|proyash|test paper|apk/.test(qLow)) {
+          return "Vyron-এ সংযুক্ত অফিশিয়াল ও প্রশ্নব্যাংক সোর্স:\n" +
+            DATA.meta.sources.map(s => `• ${s.name} — ${s.category}`).join("\n") +
+            "\n\nসরাসরি লিংক দেখতে 'সিলেবাস ও সোর্স' ট্যাবে যাও।";
+        }
+
+        // Accounting formula sheet
+        if (/হিসাববিজ্ঞান সূত্র|accounting formula|সূত্র/.test(qLow) && /হিসাব|accounting/.test(qLow)) {
+          return "হিসাববিজ্ঞান মূল সূত্র:\n" +
+            "• হিসাব সমীকরণ: A = L + E (সম্পদ = দায় + মালিকানাস্বত্ব)\n" +
+            "• বিক্রীত পণ্যের ব্যয় = প্রারম্ভিক মজুদ + নিট ক্রয় + প্রত্যক্ষ ব্যয় − সমাপনী মজুদ\n" +
+            "• সরলরৈখিক অবচয় = (অর্জনমূল্য + সংস্থাপন − ভগ্নাবশেষ) ÷ আয়ুষ্কাল\n" +
+            "• চলতি অনুপাত = চলতি সম্পদ ÷ চলতি দায় (আদর্শ ২:১)\n" +
+            "• ত্বরিত অনুপাত = (চলতি সম্পদ − মজুদ − অগ্রিম) ÷ চলতি দায় (আদর্শ ১:১)\n" +
+            "• মুখ্য ব্যয় = ব্যবহৃত কাঁচামাল + প্রত্যক্ষ মজুরি + প্রত্যক্ষ খরচ";
+        }
+
+        // Finance formula sheet
+        if (/ফিন্যান্স সূত্র|finance formula|সূত্র/.test(qLow) && /ফিন্যান্স|finance/.test(qLow)) {
+          return "ফিন্যান্স ১ম পত্র মূল সূত্র:\n" +
+            "• FV = PV × (1 + i/m)^(n×m) | PV = FV ÷ (1 + i/m)^(n×m)\n" +
+            "• EAR = (1 + i/m)^m − 1\n" +
+            "• সাধারণ বৃত্তির FV = A × [((1+i)^n − 1) / i]\n" +
+            "• NPV = Σ[CFAT_t ÷ (1+k)^t] − NCO\n" +
+            "• E(R) = Σ(R×P), σ = √[Σ(R−E(R))²×P], CV = σ ÷ E(R)\n" +
+            "• WACC = Wd×Kd(1−T) + Wp×Kp + We×Ke\n\nদ্রুত হিসাব করতে চ্যাটে লিখো: FV 10000 10% 5  বা  EAR 12% 12";
+        }
+
+        // TF-IDF / token overlap search across all question clusters
+        const qTokens = normTokens(query);
+        const scored = qs.map(item => {
+          const hay = `${item.subject} ${item.subject_bn} ${item.paper} ${item.chapter} ${item.topic} ${item.prompt} ${(item.keywords || []).join(" ")} ${item.solution}`;
+          const dTokens = new Set(normTokens(hay));
+          let hits = 0;
+          qTokens.forEach(t => { if (dTokens.has(t)) hits++; });
+          if (item.topic.toLowerCase().includes(qLow)) hits += 4;
+          const tri = jaccardTrigram(query, item.topic + " " + item.prompt);
+          return { item, match: hits + tri * 4 + item.st.score * 0.01 };
+        }).filter(x => x.match >= 1.2).sort((a, b) => b.match - a.match);
+
+        if (scored.length) {
+          const top = scored.slice(0, 3);
+          return top.map(({ item }) =>
+            `[${item.subject_bn} · ${item.paper} · ${item.type} · রিপিট ${item.st.score}%]\n` +
+            `অধ্যায়: ${item.chapter}\n` +
+            `টপিক: ${item.topic}\n` +
+            `প্রশ্ন: ${item.prompt}\n` +
+            `সমাধান: ${item.solution}\n` +
+            `বোর্ড: ${(item.boards_repeated || []).slice(0, 6).join(", ")}`
+          ).join("\n\n—\n\n");
+        }
+
+        return "নির্দিষ্ট প্রশ্নটি সরাসরি ইনডেক্সে পাওয়া যায়নি। চেষ্টা করো:\n" +
+          "• বিষয়ের নাম লিখো (যেমন: হিসাববিজ্ঞান অবচয় / ব্যাংক সমন্বয় / NPV / ফেয়ল / মাসলো / 4P / ২-এর পরিপূরক)\n" +
+          "• হিসাব করতে লিখো: FV 10000 10% 5  |  EAR 12% 12  |  BEP 50000 100 60\n" +
+          "• 'প্রশ্ন ব্যাংক' ট্যাবে '+ প্রশ্ন যোগ' দিয়ে নতুন প্রশ্ন অফলাইন ডাটাবেসে যুক্ত করো।\n" +
+          "• চাইলে উপরের 'Mode: Offline' বোতামে ক্লিক করে Online API যুক্ত করতে পারো।";
+      }
+
+      async function getAiReply(query) {
+        if (aiCfg.mode === "online" && aiCfg.key && navigator.onLine) {
+          try {
+            const context = allQuestions().slice(0, 6).map(q => `${q.subject_bn} (${q.paper}): ${q.topic}`).join("; ");
+            const res = await fetch(aiCfg.endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + aiCfg.key },
+              body: JSON.stringify({
+                model: aiCfg.model || "gpt-4o-mini",
+                messages: [
+                  { role: "system", content: "You are Vyron, an HSC Bangladesh Business Studies (Commerce) AI study assistant. STRICT RULE: NEVER give any greeting (no Hi, Hello, Welcome, Salam). Answer concisely in the user's language (Bangla/Banglish/English). Indexed high-repeat topics: " + context },
+                  { role: "user", content: query }
+                ]
+              })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              const text = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+              if (text) return { text: text.trim(), engine: "Online API" };
+            }
+          } catch {}
+        }
+        return { text: offlineReply(query), engine: "Offline Engine" };
+      }
+
+      // Chat Rendering
+      const chatBox = document.getElementById("chatMessages");
+      function renderChat() {
+        chatBox.innerHTML = "";
+        if (!chatHistory.length) {
+          const empty = document.createElement("div");
+          empty.className = "chat-empty";
+          empty.innerHTML = `
+            <div class="card">
+              <div style="font-weight:700;font-size:15px;">Vyron · HSC Commerce</div>
+              <div class="muted" style="margin-top:4px;">হিসাববিজ্ঞান, ফিন্যান্স, ব্যবস্থাপনা, বিপণন, ICT, বাংলা ও ইংরেজি — প্রশ্ন, সূত্র, বোর্ড রিপিট (২০১৯–২০২৫) বা গণিত লিখো। কোনো গ্রিটিং নেই, সরাসরি উত্তর।</div>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-card" data-q="২০১৯-২০২৫ হাই রিপিট প্রশ্ন দেখাও">
+                <div class="quick-title">২০১৯–২০২৫ হাই-রিপিট প্রশ্ন</div>
+                <div class="quick-sub">সর্বোচ্চ বোর্ড + কলেজ রিপিট স্কোর</div>
+              </button>
+              <button class="quick-card" data-q="ফিন্যান্স সূত্র দেখাও">
+                <div class="quick-title">ফিন্যান্স সূত্র ও TVM ক্যালকুলেশন</div>
+                <div class="quick-sub">FV, PV, EAR, NPV, CV, WACC</div>
+              </button>
+              <button class="quick-card" data-q="হিসাববিজ্ঞান সূত্র ও অবচয়">
+                <div class="quick-title">হিসাববিজ্ঞান সূত্র ও সমাধান</div>
+                <div class="quick-sub">আর্থিক বিবরণী, অবচয়, অনুপাত, FIFO</div>
+              </button>
+              <button class="quick-card" data-q="নম্বর বণ্টন দেখাও">
+                <div class="quick-title">NCTB / BOU নম্বর বণ্টন</div>
+                <div class="quick-sub">CQ, MCQ, ব্যবহারিক ও পাস মার্ক</div>
+              </button>
+            </div>`;
+          empty.querySelectorAll("[data-q]").forEach(b => b.onclick = () => sendChat(b.dataset.q));
+          chatBox.appendChild(empty);
+          return;
+        }
+        const wrap = document.createElement("div");
+        wrap.className = "msg-wrap";
+        wrap.style.gap = "10px";
+        chatHistory.forEach(m => {
+          const d = document.createElement("div");
+          d.className = "msg " + (m.role === "user" ? "user" : "ai");
+          d.textContent = m.text;
+          const meta = document.createElement("div");
+          meta.className = "msg-meta";
+          meta.textContent = m.role === "user" ? m.time : `${m.engine || "Offline Engine"} · ${m.time}`;
+          wrap.appendChild(d);
+          wrap.appendChild(meta);
+        });
+        chatBox.appendChild(wrap);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      async function sendChat(text) {
+        const q = (text !== undefined ? text : document.getElementById("chatInput").value).trim();
+        if (!q) return;
+        document.getElementById("chatInput").value = "";
+        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        chatHistory.push({ role: "user", text: q, time: now });
+        renderChat();
+        const res = await getAiReply(q);
+        chatHistory.push({ role: "ai", text: res.text, engine: res.engine, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+        writeJSON(LS.chat, chatHistory.slice(-60));
+        renderChat();
+      }
+
+      document.getElementById("sendBtn").onclick = () => sendChat();
+      document.getElementById("chatInput").addEventListener("keydown", e => {
+        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); }
+      });
+      document.querySelectorAll("#chatChips .chip").forEach(c => c.onclick = () => sendChat(c.dataset.q));
+      document.getElementById("clearChatBtn").onclick = () => {
+        chatHistory = []; writeJSON(LS.chat, []); renderChat(); toast("চ্যাট মুছে ফেলা হয়েছে");
+      };
+
+      // AI Mode Modal
+      function syncAiModeBtn() {
+        document.getElementById("aiModeBtn").textContent = aiCfg.mode === "online" ? "Mode: Online+Off" : "Mode: Offline";
+      }
+      syncAiModeBtn();
+      document.getElementById("aiModeBtn").onclick = () => {
+        document.getElementById("aiModeSelect").value = aiCfg.mode;
+        document.getElementById("aiEndpoint").value = aiCfg.endpoint;
+        document.getElementById("aiModel").value = aiCfg.model;
+        document.getElementById("aiKey").value = aiCfg.key;
+        document.getElementById("aiModal").classList.add("open");
+      };
+      document.getElementById("closeAiModal").onclick = () => document.getElementById("aiModal").classList.remove("open");
+      document.getElementById("saveAiBtn").onclick = () => {
+        aiCfg = {
+          mode: document.getElementById("aiModeSelect").value,
+          endpoint: document.getElementById("aiEndpoint").value.trim() || "https://api.openai.com/v1/chat/completions",
+          model: document.getElementById("aiModel").value.trim() || "gpt-4o-mini",
+          key: document.getElementById("aiKey").value.trim()
+        };
+        writeJSON(LS.aiCfg, aiCfg);
+        syncAiModeBtn();
+        document.getElementById("aiModal").classList.remove("open");
+        toast("AI মোড সেভ হয়েছে");
+      };
+
+      // Repeat Radar View
+      function renderRadar() {
+        const qs = allQuestions().map(q => ({ ...q, st: computeScore(q) }));
+        const totalHits = qs.reduce((a, x) => a + x.st.repeatCount, 0);
+        const critHigh = qs.filter(x => x.st.tier !== "MEDIUM").length;
+        const collegeSet = new Set();
+        qs.forEach(q => (q.college_refs || []).forEach(c => collegeSet.add(c)));
+
+        document.getElementById("clusterSideCount").textContent = qs.length;
+        document.getElementById("radarStats").innerHTML = `
+          <div class="card stat-card"><div class="stat-label">টপিক ক্লাস্টার</div><div class="stat-val">${qs.length}</div></div>
+          <div class="card stat-card"><div class="stat-label">বোর্ড উপস্থিতি</div><div class="stat-val">${totalHits}</div></div>
+          <div class="card stat-card"><div class="stat-label">CRITICAL / HIGH</div><div class="stat-val">${critHigh}</div></div>
+          <div class="card stat-card"><div class="stat-label">শীর্ষ কলেজ প্যাটার্ন</div><div class="stat-val">${collegeSet.size}</div></div>`;
+
+        // Year distribution
+        const yearMap = {};
+        DATA.meta.years.forEach(y => yearMap[y] = 0);
+        qs.forEach(q => (q.boards_repeated || []).forEach(e => {
+          const m = String(e).match(/20\d{2}/);
+          if (m && yearMap[m[0]] !== undefined) yearMap[m[0]]++;
+        }));
+        const maxY = Math.max(1, ...Object.values(yearMap));
+        document.getElementById("yearChart").innerHTML = DATA.meta.years.map(y => {
+          const h = Math.round((yearMap[y] / maxY) * 68);
+          return `<div class="y-col"><span class="y-num">${yearMap[y]}</span><div class="y-bar" style="height:${Math.max(8, h)}px"></div><span class="y-lbl">${y}</span></div>`;
+        }).join("");
+
+        // Board distribution
+        const boardMap = {};
+        qs.forEach(q => (q.boards_repeated || []).forEach(e => {
+          const b = String(e).trim().split(/\s+/)[0];
+          if (b) boardMap[b] = (boardMap[b] || 0) + 1;
+        }));
+        const bSorted = Object.entries(boardMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
+        const maxB = bSorted.length ? bSorted[0][1] : 1;
+        document.getElementById("boardChart").innerHTML = bSorted.map(([b, cnt]) => `
+          <div class="board-row">
+            <span>${escapeHtml(b)}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round(cnt / maxB * 100)}%"></div></div>
+            <span style="text-align:right;font-variant-numeric:tabular-nums;" class="muted">${cnt}</span>
+          </div>`).join("");
+
+        // Filtered list
+        const subj = document.getElementById("radarSubject").value;
+        const paper = document.getElementById("radarPaper").value;
+        const sortBy = document.getElementById("radarSort").value;
+        const list = qs.filter(q => (subj === "ALL" || q.subject === subj) && (paper === "ALL" || q.paper === paper))
+          .sort((a, b) => sortBy === "count" ? b.st.repeatCount - a.st.repeatCount : b.st.score - a.st.score);
+
+        document.getElementById("radarList").innerHTML = list.map(q => {
+          const tc = q.st.tier === "CRITICAL" ? "crit" : q.st.tier === "HIGH" ? "high" : "med";
+          return `
+            <div class="card" style="box-shadow:none;background:var(--surface-2);">
+              <div class="q-head">
+                <div style="min-width:0;">
+                  <div class="q-title">${escapeHtml(q.topic)}</div>
+                  <div class="muted">${escapeHtml(q.subject_bn)} · ${escapeHtml(q.paper)} · ${escapeHtml(q.chapter)}</div>
+                </div>
+                <span class="badge ${tc}">${q.st.score}% · ${q.st.tier}</span>
+              </div>
+              <div class="bar-track" style="margin-top:8px;"><div class="bar-fill ${tc}" style="width:${q.st.score}%"></div></div>
+              <div class="tag-row">
+                <span class="badge neutral">${q.st.repeatCount} বার রিপিট</span>
+                <span class="badge neutral">${q.st.boardCount} বোর্ড</span>
+                ${(q.boards_repeated || []).slice(0, 5).map(b => `<span class="badge neutral">${escapeHtml(b)}</span>`).join("")}
+                <button class="btn sm primary" style="margin-left:auto;" data-ask="${escapeHtml(q.topic)}">চ্যাটে ব্যাখ্যা</button>
+              </div>
+            </div>`;
+        }).join("") || `<div class="muted">কোনো ফলাফল পাওয়া যায়নি।</div>`;
+
+        document.querySelectorAll("#radarList [data-ask]").forEach(btn => {
+          btn.onclick = () => { switchView("chat"); sendChat(btn.dataset.ask); };
+        });
+      }
+      ["radarSubject", "radarPaper", "radarSort"].forEach(id => document.getElementById(id).onchange = renderRadar);
+
+      // Question Bank View
+      const boardSel = document.getElementById("bankBoard");
+      DATA.meta.boards.forEach(b => {
+        const opt = document.createElement("option"); opt.value = b; opt.textContent = b; boardSel.appendChild(opt);
+      });
+
+      function renderBank() {
+        const term = document.getElementById("bankSearch").value.trim().toLowerCase();
+        const subj = document.getElementById("bankSubject").value;
+        const type = document.getElementById("bankType").value;
+        const board = document.getElementById("bankBoard").value;
+        const onlySaved = document.getElementById("onlySavedChk").checked;
+
+        const filtered = allQuestions().map(q => ({ ...q, st: computeScore(q) })).filter(q => {
+          if (subj !== "ALL" && q.subject !== subj) return false;
+          if (type !== "ALL" && q.type !== type) return false;
+          if (board !== "ALL" && !(q.boards_repeated || []).some(e => e.startsWith(board)) && q.board !== board) return false;
+          if (onlySaved && !savedIds.has(q.id)) return false;
+          if (term) {
+            const hay = `${q.subject} ${q.subject_bn} ${q.chapter} ${q.topic} ${q.prompt} ${(q.boards_repeated || []).join(" ")} ${q.source}`.toLowerCase();
+            if (!hay.includes(term)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById("bankCount").textContent = `${filtered.length}টি প্রশ্ন পাওয়া গেছে`;
+        document.getElementById("bankList").innerHTML = filtered.map(q => {
+          const tc = q.st.tier === "CRITICAL" ? "crit" : q.st.tier === "HIGH" ? "high" : "med";
+          const isSaved = savedIds.has(q.id);
+          return `
+            <div class="card">
+              <div class="q-head">
+                <div>
+                  <div class="q-title">${escapeHtml(q.topic)}</div>
+                  <div class="muted">${escapeHtml(q.subject_bn)} · ${escapeHtml(q.paper)} · ${escapeHtml(q.type)} · ${escapeHtml(q.chapter)}</div>
+                </div>
+                <span class="badge ${tc}">${q.st.score}% রিপিট</span>
+              </div>
+              <div class="q-body">${escapeHtml(q.prompt)}</div>
+              <div class="tag-row">
+                ${(q.boards_repeated || []).slice(0, 4).map(b => `<span class="badge neutral">${escapeHtml(b)}</span>`).join("")}
+                ${q.source ? `<span class="badge neutral">${escapeHtml(q.source)}</span>` : ""}
+              </div>
+              <div class="q-actions">
+                <button class="btn sm primary" data-sol="${escapeHtml(q.id)}">সমাধান দেখো</button>
+                <button class="btn sm" data-save="${escapeHtml(q.id)}">${isSaved ? "★ বুকমার্কড" : "☆ বুকমার্ক"}</button>
+                <button class="btn sm" data-chatq="${escapeHtml(q.topic)}">চ্যাটে আলোচনা</button>
+              </div>
+              <div class="q-sol" id="sol-${escapeHtml(q.id)}"><strong>সমাধান:</strong> ${escapeHtml(q.solution)}</div>
+            </div>`;
+        }).join("") || `<div class="card muted">ফিল্টারে কোনো প্রশ্ন পাওয়া যায়নি।</div>`;
+
+        document.querySelectorAll("#bankList [data-sol]").forEach(btn => {
+          btn.onclick = () => {
+            const box = document.getElementById("sol-" + btn.dataset.sol);
+            const open = box.classList.toggle("open");
+            btn.textContent = open ? "সমাধান লুকাও" : "সমাধান দেখো";
+          };
+        });
+        document.querySelectorAll("#bankList [data-save]").forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.save;
+            if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+            writeJSON(LS.saved, Array.from(savedIds));
+            renderBank();
+          };
+        });
+        document.querySelectorAll("#bankList [data-chatq]").forEach(btn => {
+          btn.onclick = () => { switchView("chat"); sendChat(btn.dataset.chatq); };
+        });
+      }
+      ["bankSearch", "bankSubject", "bankType", "bankBoard", "onlySavedChk"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderBank);
+        document.getElementById(id).addEventListener("change", renderBank);
+      });
+
+      // Add Custom Question Modal
+      document.getElementById("addQuestionBtn").onclick = () => document.getElementById("addModal").classList.add("open");
+      document.getElementById("closeAddModal").onclick = () => document.getElementById("addModal").classList.remove("open");
+      document.getElementById("saveNewQ").onclick = () => {
+        const [subject, subject_bn] = document.getElementById("nqSubj").value.split("|");
+        const topic = document.getElementById("nqTopic").value.trim();
+        const prompt = document.getElementById("nqPrompt").value.trim();
+        if (!topic || !prompt) return toast("টপিক ও প্রশ্ন লিখো");
+        const boardTxt = document.getElementById("nqBoard").value.trim() || "Custom 2026";
+        customQuestions.unshift({
+          id: "CUST-" + Date.now(),
+          subject, subject_bn,
+          paper: document.getElementById("nqPaper").value,
+          type: document.getElementById("nqType").value,
+          chapter: document.getElementById("nqChap").value.trim() || "কাস্টম অধ্যায়",
+          topic, prompt,
+          solution: document.getElementById("nqSol").value.trim() || "নিজস্ব নোট / বোর্ড সমাধান।",
+          boards_repeated: [boardTxt],
+          college_refs: [boardTxt],
+          source: "User Added (Offline)",
+          keywords: normTokens(topic + " " + prompt)
+        });
+        writeJSON(LS.customQ, customQuestions);
+        document.getElementById("addModal").classList.remove("open");
+        ["nqTopic", "nqPrompt", "nqSol", "nqBoard", "nqChap"].forEach(id => document.getElementById(id).value = "");
+        renderBank();
+        toast("নতুন প্রশ্ন অফলাইনে সেভ হয়েছে");
+      };
+
+      // Syllabus & Sources View
+      function renderSources() {
+        const tbody = document.querySelector("#marksTable tbody");
+        tbody.innerHTML = DATA.meta.mark_distribution.map(m => `
+          <tr>
+            <td><strong>${escapeHtml(m.subject)}</strong></td>
+            <td>${escapeHtml(m.code)}</td>
+            <td class="num">${m.cq}</td>
+            <td class="num">${m.mcq}</td>
+            <td class="num">${m.practical}</td>
+            <td class="num">${m.total}</td>
+            <td class="num">${m.pass}</td>
+            <td class="muted">${escapeHtml(m.note)}</td>
+          </tr>`).join("");
+
+        document.getElementById("sourcesGrid").innerHTML = DATA.meta.sources.map(s => `
+          <div class="card source-card" style="box-shadow:none;background:var(--surface-2);">
+            <div>
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
+                <strong style="font-size:13.5px;">${escapeHtml(s.name)}</strong>
+                <span class="badge neutral">${escapeHtml(s.category)}</span>
+              </div>
+              <div class="muted" style="margin-top:5px;">${escapeHtml(s.desc)}</div>
+            </div>
+            <div>
+              ${s.url ? `<button class="btn sm primary" data-open="${escapeHtml(s.url)}">খুলুন ↗</button>` : `<span class="badge med">অফলাইন ইনডেক্সে সংযুক্ত</span>`}
+            </div>
+          </div>`).join("");
+
+        document.querySelectorAll("#sourcesGrid [data-open]").forEach(btn => {
+          btn.onclick = () => openUrl(btn.dataset.open);
+        });
+      }
+
+      // Alarm Engine (Native Android AlarmManager + Web Audio/Notification Fallback)
+      function playAlarmChime() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine"; osc.frequency.value = freq;
+            g.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
+            g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i * 0.16 + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.45);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.16);
+            osc.stop(ctx.currentTime + i * 0.16 + 0.5);
+          });
+        } catch {}
+      }
+
+      function syncAlarmUI() {
+        document.getElementById("alarmToggle").checked = !!alarmCfg.enabled;
+        document.getElementById("alarmTime").value = alarmCfg.time || "07:00";
+        document.getElementById("alarmLabel").value = alarmCfg.label || "Vyron · পড়াশোনার সময়";
+        const [hh, mm] = (alarmCfg.time || "07:00").split(":");
+        const short = `${parseInt(hh, 10)}:${mm}`;
+        document.getElementById("alarmBadgeText").textContent = `${short} ${alarmCfg.enabled ? "ON" : "OFF"}`;
+        document.getElementById("alarmSideTxt").textContent = `${alarmCfg.time} ${alarmCfg.enabled ? "ON" : "OFF"}`;
+        document.getElementById("alarmEngineInfo").textContent = HAS_ANDROID
+          ? "Android Native AlarmManager সক্রিয় (অ্যাপ বন্ধ থাকলেও বাজবে)"
+          : "Web Mode: ব্রাউজার নোটিফিকেশন ও অডিও (Android APK ইনস্টল করলে ব্যাকগ্রাউন্ডে বাজবে)";
+        document.getElementById("alarmStatusLine").textContent = alarmCfg.enabled
+          ? `সক্রিয়: প্রতিদিন ${alarmCfg.time} — ${alarmCfg.label}`
+          : "অ্যালার্ম বর্তমানে বন্ধ আছে।";
+      }
+
+      function applyNativeAlarm() {
+        if (!HAS_ANDROID) return;
+        const [h, m] = (alarmCfg.time || "07:00").split(":").map(n => parseInt(n, 10));
+        if (alarmCfg.enabled) {
+          window.VyronAndroid.scheduleDailyAlarm(h, m, alarmCfg.label || "Vyron · পড়াশোনার সময়");
+        } else {
+          window.VyronAndroid.cancelDailyAlarm();
+        }
+      }
+
+      document.getElementById("saveAlarmBtn").onclick = () => {
+        alarmCfg.enabled = document.getElementById("alarmToggle").checked;
+        alarmCfg.time = document.getElementById("alarmTime").value || "07:00";
+        alarmCfg.label = document.getElementById("alarmLabel").value.trim() || "Vyron · পড়াশোনার সময়";
+        writeJSON(LS.alarm, alarmCfg);
+        if (!HAS_ANDROID && "Notification" in window && alarmCfg.enabled && Notification.permission === "default") {
+          Notification.requestPermission().catch(() => {});
+        }
+        applyNativeAlarm();
+        syncAlarmUI();
+        toast(alarmCfg.enabled ? `অ্যালার্ম সেভ: প্রতিদিন ${alarmCfg.time}` : "অ্যালার্ম বন্ধ করা হয়েছে");
+      };
+      document.getElementById("alarmToggle").onchange = () => document.getElementById("saveAlarmBtn").click();
+      document.querySelectorAll(".preset-btn").forEach(b => b.onclick = () => {
+        document.getElementById("alarmTime").value = b.dataset.t;
+        document.getElementById("alarmToggle").checked = true;
+        document.getElementById("saveAlarmBtn").click();
+      });
+      document.getElementById("testAlarmBtn").onclick = () => {
+        playAlarmChime();
+        const label = document.getElementById("alarmLabel").value.trim() || "Vyron · পড়াশোনার সময়";
+        if (HAS_ANDROID && window.VyronAndroid.testNotification) {
+          window.VyronAndroid.testNotification(label);
+        } else if ("Notification" in window && Notification.permission === "granted") {
+          new Notification("Vyron", { body: label });
+        }
+        toast("টেস্ট অ্যালার্ম বাজানো হয়েছে");
+      };
+
+      // Web Alarm watcher (15s tick)
+      setInterval(() => {
+        if (!alarmCfg.enabled || HAS_ANDROID) return;
+        const now = new Date();
+        const hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        const day = now.toISOString().slice(0, 10);
+        if (hhmm === alarmCfg.time && alarmCfg.lastFiredDay !== day) {
+          alarmCfg.lastFiredDay = day;
+          writeJSON(LS.alarm, alarmCfg);
+          playAlarmChime();
+          toast(`${alarmCfg.time} — ${alarmCfg.label}`);
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("Vyron", { body: alarmCfg.label });
+          }
+        }
+      }, 15000);
+
+      // Commerce Calculators
+      function renderCalc(tab) {
+        document.querySelectorAll("#calcTabs .btn").forEach(b => b.classList.toggle("active", b.dataset.calc === tab));
+        const body = document.getElementById("calcBody");
+        if (tab === "tvm") {
+          body.innerHTML = `
+            <div class="grid-4">
+              <div class="field"><label>PV / মূলধন</label><input id="cPv" class="input" type="number" value="10000" /></div>
+              <div class="field"><label>সুদের হার (%)</label><input id="cRate" class="input" type="number" value="10" step="0.1" /></div>
+              <div class="field"><label>বছর (n)</label><input id="cN" class="input" type="number" value="5" /></div>
+              <div class="field"><label>চক্রবৃদ্ধি (m/yr)</label><input id="cM" class="input" type="number" value="12" /></div>
+            </div>
+            <button class="btn primary sm" style="margin-top:8px;" id="calcGo">FV, PV ও EAR বের করো</button>
+            <div class="result-box" id="calcOut">ফলাফল দেখতে হিসাব করো।</div>`;
+          document.getElementById("calcGo").onclick = () => {
+            const pv = +document.getElementById("cPv").value, i = +document.getElementById("cRate").value / 100;
+            const n = +document.getElementById("cN").value, m = Math.max(1, +document.getElementById("cM").value);
+            const fv = pv * Math.pow(1 + i / m, n * m);
+            const ear = (Math.pow(1 + i / m, m) - 1) * 100;
+            const pvBack = pv / Math.pow(1 + i / m, n * m);
+            document.getElementById("calcOut").textContent = `ভবিষ্যৎ মূল্য (FV) = ${fv.toFixed(2)} টাকা\nবর্তমান মূল্য (PV, যদি FV=${pv}) = ${pvBack.toFixed(2)} টাকা\nপ্রকৃত সুদের হার (EAR) = ${ear.toFixed(2)}%`;
+          };
+        } else if (tab === "ratio") {
+          body.innerHTML = `
+            <div class="grid-4">
+              <div class="field"><label>চলতি সম্পদ</label><input id="rCA" class="input" type="number" value="120000" /></div>
+              <div class="field"><label>মজুদ পণ্য</label><input id="rInv" class="input" type="number" value="40000" /></div>
+              <div class="field"><label>অগ্রিম খরচ</label><input id="rPre" class="input" type="number" value="10000" /></div>
+              <div class="field"><label>চলতি দায়</label><input id="rCL" class="input" type="number" value="50000" /></div>
+            </div>
+            <button class="btn primary sm" style="margin-top:8px;" id="calcGo">অনুপাত নির্ণয় করো</button>
+            <div class="result-box" id="calcOut">চলতি ও ত্বরিত অনুপাত যাচাই।</div>`;
+          document.getElementById("calcGo").onclick = () => {
+            const ca = +document.getElementById("rCA").value, inv = +document.getElementById("rInv").value;
+            const pre = +document.getElementById("rPre").value, cl = Math.max(1, +document.getElementById("rCL").value);
+            const cr = ca / cl, qr = (ca - inv - pre) / cl;
+            document.getElementById("calcOut").textContent =
+              `চলতি অনুপাত = ${cr.toFixed(2)}:1 (আদর্শ ২:১ — ${cr >= 2 ? "ভালো" : "দুর্বল"})\n` +
+              `ত্বরিত অনুপাত = ${qr.toFixed(2)}:1 (আদর্শ ১:১ — ${qr >= 1 ? "ভালো" : "দুর্বল"})\nকার্যকরী মূলধন = ${(ca - cl).toFixed(0)} টাকা`;
+          };
+        } else if (tab === "bep") {
+          body.innerHTML = `
+            <div class="grid-4">
+              <div class="field"><label>স্থায়ী ব্যয় (FC)</label><input id="bFC" class="input" type="number" value="50000" /></div>
+              <div class="field"><label>বিক্রয়মূল্য / একক</label><input id="bSP" class="input" type="number" value="100" /></div>
+              <div class="field"><label>পরিবর্তনশীল ব্যয় / একক</label><input id="bVC" class="input" type="number" value="60" /></div>
+            </div>
+            <button class="btn primary sm" style="margin-top:8px;" id="calcGo">সমচ্ছেদ বিন্দু বের করো</button>
+            <div class="result-box" id="calcOut">BEP একক ও টাকা হিসাব।</div>`;
+          document.getElementById("calcGo").onclick = () => {
+            const fc = +document.getElementById("bFC").value, sp = +document.getElementById("bSP").value, vc = +document.getElementById("bVC").value;
+            if (sp <= vc) { document.getElementById("calcOut").textContent = "SP অবশ্যই VC এর চেয়ে বড় হতে হবে।"; return; }
+            const u = fc / (sp - vc), tk = u * sp;
+            document.getElementById("calcOut").textContent = `সমচ্ছেদ একক (BEP Units) = ${u.toFixed(2)} একক\nসমচ্ছেদ বিক্রয় = ${tk.toFixed(2)} টাকা\nদত্তাংশ (CM/unit) = ${(sp - vc).toFixed(2)} টাকা`;
+          };
+        } else {
+          body.innerHTML = `
+            <div class="grid-4">
+              <div class="field"><label>সম্পদ (A)</label><input id="eA" class="input" type="number" value="500000" /></div>
+              <div class="field"><label>দায় (L)</label><input id="eL" class="input" type="number" value="200000" /></div>
+              <div class="field"><label>মালিকানাস্বত্ব (E)</label><input id="eE" class="input" type="number" value="300000" /></div>
+            </div>
+            <button class="btn primary sm" style="margin-top:8px;" id="calcGo">A = L + E যাচাই করো</button>
+            <div class="result-box" id="calcOut">হিসাব সমীকরণ ব্যালেন্স চেক।</div>`;
+          document.getElementById("calcGo").onclick = () => {
+            const a = +document.getElementById("eA").value, l = +document.getElementById("eL").value, e = +document.getElementById("eE").value;
+            const diff = a - (l + e);
+            document.getElementById("calcOut").textContent = diff === 0
+              ? `সঠিক: A (${a}) = L (${l}) + E (${e})`
+              : `গরমিল: পার্থক্য ${diff} টাকা (A = ${a}, L+E = ${l + e})`;
+          };
+        }
+      }
+      document.querySelectorAll("#calcTabs .btn").forEach(b => b.onclick = () => renderCalc(b.dataset.calc));
+
+      // Duplicate similarity checker
+      document.getElementById("runSimBtn").onclick = () => {
+        const a = document.getElementById("simA").value.trim();
+        const b = document.getElementById("simB").value.trim();
+        if (!a || !b) return toast("দুটি প্রশ্ন লিখো");
+        const sim = Math.round(jaccardTrigram(a, b) * 100);
+        const lbl = sim >= 55 ? "একই / হাই-রিপিট প্যাটার্ন" : sim >= 30 ? "আংশিক সম্পর্কিত প্রশ্ন" : "ভিন্ন প্রশ্ন";
+        document.getElementById("simOut").textContent = `মিল: ${sim}% — ${lbl}`;
+      };
+
+      // Code viewer
+      document.getElementById("codePreview").textContent = PY_SNIPPET;
+      document.getElementById("showPyBtn").onclick = () => { document.getElementById("codePreview").textContent = PY_SNIPPET; };
+      document.getElementById("showCppBtn").onclick = () => { document.getElementById("codePreview").textContent = CPP_SNIPPET; };
+
+      // Initialize all views
+      renderChat();
+      renderSources();
+      syncAlarmUI();
+      renderCalc("tvm");
+      if (HAS_ANDROID && alarmCfg.enabled) applyNativeAlarm();
+
+      // Register Service Worker for offline PWA (skip on file:// inside Android WebView)
+      if (!HAS_ANDROID && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
