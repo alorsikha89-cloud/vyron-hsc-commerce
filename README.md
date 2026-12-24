@@ -12,10 +12,10 @@ Offline & online HSC Business Studies (Commerce) study assistant for Bangladesh 
   - `engine/vyron_analyzer.py` — TF-IDF, Cosine Similarity, recency-weighted repeat scoring
   - `engine/vyron_fast_engine.cpp` — Inverted Index, BM25 ranking, Jaccard trigram similarity
 
-## Download APK
-Direct download: [Vyron-v1.1.apk](https://github.com/alorsikha89-cloud/vyron-hsc-commerce/raw/main/releases/Vyron-v1.1.apk)
-- Package: `com.vyron.study`
+## Download APK (v1.2.0)
+Direct download: [Vyron-v1.2.apk](https://raw.githubusercontent.com/alorsikha89-cloud/vyron-hsc-commerce/main/releases/Vyron-v1.2.apk)
+- Package: `com.vyron.study` (`versionCode 3`, `versionName 1.2.0`)
 - Android: `7.0+` (`minSdkVersion 24`, `targetSdkVersion 34`)
-- Size: `49 KB` (`49,692` bytes)
-- Signature: APK Signature Scheme `v2` + `v3` verified
-- SHA-256: `43556707869d681a33b3243d23660a8da820837cd7c56d6132acd27e76139f86`
+- Signature: APK Signature Scheme `v2` + `v3` verified (same key as v1.1 for smooth upgrade)
+- Live AI Chat: **Google Gemini**, **OpenAI / ChatGPT**, **Anthropic Claude**, **OpenRouter/Groq/Custom**, plus context-aware **Offline Smart Engine**
+- Clean Metadata: Every question & repeat card clearly separates **বই (Book)**, **পত্র (Paper)**, **অধ্যায় (Chapter)**, and **ধরন (CQ/MCQ)**

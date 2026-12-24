@@ -2,10 +2,25 @@
   "meta": {
     "app": "Vyron",
     "stream": "HSC Business Studies (Commerce)",
-    "years": [2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
     "boards": [
-      "Dhaka", "Rajshahi", "Cumilla", "Jashore",
-      "Chattogram", "Barishal", "Sylhet", "Dinajpur", "Mymensingh"
+      "Dhaka",
+      "Rajshahi",
+      "Cumilla",
+      "Jashore",
+      "Chattogram",
+      "Barishal",
+      "Sylhet",
+      "Dinajpur",
+      "Mymensingh"
     ],
     "colleges": [
       "Notre Dame College (NDC)",
@@ -82,14 +97,86 @@
       }
     ],
     "mark_distribution": [
-      { "subject": "হিসাববিজ্ঞান ১ম ও ২য় পত্র", "code": "253/254", "cq": 70, "mcq": 30, "practical": 0, "total": 100, "pass": 33, "note": "CQ: ৭টি প্রশ্নের উত্তর (১০০ মিনিট + ক-বিভাগ বাধ্যতামূলক ২টি, খ-বিভাগ ৫টি)। MCQ: ৩০টি (৩০ মিনিট)।" },
-      { "subject": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা ১ম ও ২য় পত্র", "code": "277/278", "cq": 70, "mcq": 30, "practical": 0, "total": 100, "pass": 33, "note": "CQ: ১১টি থেকে ৭টি (২ ঘণ্টা ৩০ মিনিট)। MCQ: ৩০টি (৩০ মিনিট)।" },
-      { "subject": "ফিন্যান্স, ব্যাংকিং ও বিমা ১ম ও ২য় পত্র", "code": "292/293", "cq": 70, "mcq": 30, "practical": 0, "total": 100, "pass": 33, "note": "১ম পত্রে সূত্রভিত্তিক গাণিতিক সমস্যা বেশি থাকে; ২য় পত্রে ব্যাংক ও বিমা তত্ত্বীয় প্রশ্ন।" },
-      { "subject": "উৎপাদন ব্যবস্থাপনা ও বিপণন ১ম ও ২য় পত্র", "code": "286/287", "cq": 70, "mcq": 30, "practical": 0, "total": 100, "pass": 33, "note": "উদ্দীপকভিত্তিক বিশ্লেষণ (গ ও ঘ) ও বাস্তব উদাহরণে পূর্ণ নম্বর পাওয়া সহজ।" },
-      { "subject": "বাংলা ১ম পত্র (আবশ্যিক)", "code": "101", "cq": 70, "mcq": 30, "practical": 0, "total": 100, "pass": 33, "note": "গদ্য, পদ্য, উপন্যাস ও নাটক মিলিয়ে ৭টি CQ ও ৩০টি MCQ।" },
-      { "subject": "বাংলা ২য় পত্র (আবশ্যিক)", "code": "102", "cq": 70, "mcq": 0, "practical": 0, "total": 100, "pass": 33, "note": "ব্যাকরণ ৩০ নম্বর + নির্মিতি ৭০ নম্বর (MCQ নেই)।" },
-      { "subject": "ইংরেজি ১ম ও ২য় পত্র (আবশ্যিক)", "code": "107/108", "cq": 0, "mcq": 0, "practical": 0, "total": 100, "pass": 33, "note": "সম্পূর্ণ লিখিত: ১ম পত্রে Comprehension ও Writing, ২য় পত্রে Grammar ৬০ ও Composition ৪০।" },
-      { "subject": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)", "code": "275", "cq": 50, "mcq": 25, "practical": 25, "total": 100, "pass": 33, "note": "CQ: ৮টি থেকে ৫টি (৫০), MCQ: ২৫টি (২৫), ব্যবহারিক: ২৫ নম্বর।" }
+      {
+        "subject": "হিসাববিজ্ঞান ১ম ও ২য় পত্র",
+        "code": "253/254",
+        "cq": 70,
+        "mcq": 30,
+        "practical": 0,
+        "total": 100,
+        "pass": 33,
+        "note": "CQ: ৭টি প্রশ্নের উত্তর (১০০ মিনিট + ক-বিভাগ বাধ্যতামূলক ২টি, খ-বিভাগ ৫টি)। MCQ: ৩০টি (৩০ মিনিট)।"
+      },
+      {
+        "subject": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা ১ম ও ২য় পত্র",
+        "code": "277/278",
+        "cq": 70,
+        "mcq": 30,
+        "practical": 0,
+        "total": 100,
+        "pass": 33,
+        "note": "CQ: ১১টি থেকে ৭টি (২ ঘণ্টা ৩০ মিনিট)। MCQ: ৩০টি (৩০ মিনিট)।"
+      },
+      {
+        "subject": "ফিন্যান্স, ব্যাংকিং ও বিমা ১ম ও ২য় পত্র",
+        "code": "292/293",
+        "cq": 70,
+        "mcq": 30,
+        "practical": 0,
+        "total": 100,
+        "pass": 33,
+        "note": "১ম পত্রে সূত্রভিত্তিক গাণিতিক সমস্যা বেশি থাকে; ২য় পত্রে ব্যাংক ও বিমা তত্ত্বীয় প্রশ্ন।"
+      },
+      {
+        "subject": "উৎপাদন ব্যবস্থাপনা ও বিপণন ১ম ও ২য় পত্র",
+        "code": "286/287",
+        "cq": 70,
+        "mcq": 30,
+        "practical": 0,
+        "total": 100,
+        "pass": 33,
+        "note": "উদ্দীপকভিত্তিক বিশ্লেষণ (গ ও ঘ) ও বাস্তব উদাহরণে পূর্ণ নম্বর পাওয়া সহজ।"
+      },
+      {
+        "subject": "বাংলা ১ম পত্র (আবশ্যিক)",
+        "code": "101",
+        "cq": 70,
+        "mcq": 30,
+        "practical": 0,
+        "total": 100,
+        "pass": 33,
+        "note": "গদ্য, পদ্য, উপন্যাস ও নাটক মিলিয়ে ৭টি CQ ও ৩০টি MCQ।"
+      },
+      {
+        "subject": "বাংলা ২য় পত্র (আবশ্যিক)",
+        "code": "102",
+        "cq": 70,
+        "mcq": 0,
+        "practical": 0,
+        "total": 100,
+        "pass": 33,
+        "note": "ব্যাকরণ ৩০ নম্বর + নির্মিতি ৭০ নম্বর (MCQ নেই)।"
+      },
+      {
+        "subject": "ইংরেজি ১ম ও ২য় পত্র (আবশ্যিক)",
+        "code": "107/108",
+        "cq": 0,
+        "mcq": 0,
+        "practical": 0,
+        "total": 100,
+        "pass": 33,
+        "note": "সম্পূর্ণ লিখিত: ১ম পত্রে Comprehension ও Writing, ২য় পত্রে Grammar ৬০ ও Composition ৪০।"
+      },
+      {
+        "subject": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
+        "code": "275",
+        "cq": 50,
+        "mcq": 25,
+        "practical": 25,
+        "total": 100,
+        "pass": 33,
+        "note": "CQ: ৮টি থেকে ৫টি (৫০), MCQ: ২৫টি (২৫), ব্যবহারিক: ২৫ নম্বর।"
+      }
     ]
   },
   "questions": [
@@ -103,12 +190,38 @@
       "type": "CQ",
       "board": "Dhaka",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Dhaka 2021", "Dhaka 2023", "Dhaka 2024", "Dhaka 2025", "Rajshahi 2022", "Cumilla 2023", "Chattogram 2024", "Jashore 2025"],
-      "college_refs": ["Notre Dame College (NDC)", "Dhaka City College", "RAJUK Uttara Model College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Dhaka 2021",
+        "Dhaka 2023",
+        "Dhaka 2024",
+        "Dhaka 2025",
+        "Rajshahi 2022",
+        "Cumilla 2023",
+        "Chattogram 2024",
+        "Jashore 2025"
+      ],
+      "college_refs": [
+        "Notre Dame College (NDC)",
+        "Dhaka City College",
+        "RAJUK Uttara Model College"
+      ],
       "source": "Somadhan / Satt Academy / Test Paper Supplement",
       "prompt": "রেওয়ামিল ও সমন্বয় (সমাপনী মজুদ, বকেয়া বেতন, অগ্রিম বিমা, অনাদায়ী পাওনা সঞ্চিতি, অবচয়) থেকে মোট মুনাফা, নিট মুনাফা ও আর্থিক অবস্থার বিবরণী প্রস্তুত করো।",
-      "keywords": ["আর্থিক বিবরণী", "বিশদ আয়", "নিট মুনাফা", "অনাদায়ী পাওনা সঞ্চিতি", "অবচয়", "সমন্বয়", "বকেয়া বেতন", "সমাপনী মজুদ"],
-      "solution": "ক-বিভাগে দুটি প্রশ্ন বাধ্যতামূলক। ধাপ: (১) নিট বিক্রয় = বিক্রয় − ফেরত − বাট্টা, (২) বিক্রীত পণ্যের ব্যয় = প্রারম্ভিক মজুদ + নিট ক্রয় + প্রত্যক্ষ ব্যয় − সমাপনী মজুদ, (৩) পরিচালন ব্যয় সমন্বয়সহ বাদ দিয়ে নিট মুনাফা, (৪) সম্পদ = দায় + মালিকানাস্বত্ব (সমতা মিলবেই)।"
+      "keywords": [
+        "আর্থিক বিবরণী",
+        "বিশদ আয়",
+        "নিট মুনাফা",
+        "অনাদায়ী পাওনা সঞ্চিতি",
+        "অবচয়",
+        "সমন্বয়",
+        "বকেয়া বেতন",
+        "সমাপনী মজুদ"
+      ],
+      "solution": "ক-বিভাগে দুটি প্রশ্ন বাধ্যতামূলক। ধাপ: (১) নিট বিক্রয় = বিক্রয় − ফেরত − বাট্টা, (২) বিক্রীত পণ্যের ব্যয় = প্রারম্ভিক মজুদ + নিট ক্রয় + প্রত্যক্ষ ব্যয় − সমাপনী মজুদ, (৩) পরিচালন ব্যয় সমন্বয়সহ বাদ দিয়ে নিট মুনাফা, (৪) সম্পদ = দায় + মালিকানাস্বত্ব (সমতা মিলবেই)।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "হিসাববিজ্ঞান (১ম পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "ACC1-02",
@@ -120,12 +233,34 @@
       "type": "CQ",
       "board": "Rajshahi",
       "year": 2024,
-      "boards_repeated": ["Dhaka 2019", "Rajshahi 2020", "Cumilla 2022", "Dhaka 2023", "Rajshahi 2024", "Dinajpur 2024", "Sylhet 2025"],
-      "college_refs": ["Holy Cross College (HCC)", "Govt. Commerce College, Chattogram"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Rajshahi 2020",
+        "Cumilla 2022",
+        "Dhaka 2023",
+        "Rajshahi 2024",
+        "Dinajpur 2024",
+        "Sylhet 2025"
+      ],
+      "college_refs": [
+        "Holy Cross College (HCC)",
+        "Govt. Commerce College, Chattogram"
+      ],
       "source": "Satt Academy / Test Paper Supplement",
       "prompt": "নগদান বই ও ব্যাংক বিবরণীর (পাস বই) উদ্বৃত্তের গরমিলের কারণ চিহ্নিত করে একক জের বা উভয় জের সংশোধনী পদ্ধতিতে ব্যাংক সমন্বয় বিবরণী তৈরি করো।",
-      "keywords": ["ব্যাংক সমন্বয়", "নগদান বই", "পাস বই", "ইস্যুকৃত চেক", "ব্যাংক চার্জ", "উভয় জের", "অপরিশোধিত চেক"],
-      "solution": "নিয়ম: যে বইয়ের জের দিয়ে শুরু করবে, অপর বইয়ের অবস্থান ধরবে। বকেয়া চেক (ইস্যু কিন্তু উপস্থাপিত হয়নি) → ব্যাংক জের থেকে বিয়োগ বা নগদান জেরের সাথে যোগ। ব্যাংক চার্জ → নগদান বই থেকে বিয়োগ।"
+      "keywords": [
+        "ব্যাংক সমন্বয়",
+        "নগদান বই",
+        "পাস বই",
+        "ইস্যুকৃত চেক",
+        "ব্যাংক চার্জ",
+        "উভয় জের",
+        "অপরিশোধিত চেক"
+      ],
+      "solution": "নিয়ম: যে বইয়ের জের দিয়ে শুরু করবে, অপর বইয়ের অবস্থান ধরবে। বকেয়া চেক (ইস্যু কিন্তু উপস্থাপিত হয়নি) → ব্যাংক জের থেকে বিয়োগ বা নগদান জেরের সাথে যোগ। ব্যাংক চার্জ → নগদান বই থেকে বিয়োগ।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "হিসাববিজ্ঞান (১ম পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "ACC1-03",
@@ -137,12 +272,32 @@
       "type": "CQ",
       "board": "Cumilla",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Jashore 2021", "Chattogram 2022", "Cumilla 2023", "Dhaka 2024", "Cumilla 2025"],
-      "college_refs": ["Notre Dame College (NDC)", "Viqarunnisa Noon College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Jashore 2021",
+        "Chattogram 2022",
+        "Cumilla 2023",
+        "Dhaka 2024",
+        "Cumilla 2025"
+      ],
+      "college_refs": [
+        "Notre Dame College (NDC)",
+        "Viqarunnisa Noon College"
+      ],
       "source": "Somadhan / Satt Academy",
       "prompt": "স্থায়ী সম্পদের অর্জনমূল্য, সংস্থাপন ব্যয় ও ভগ্নাবশেষ মূল্য দেওয়া থাকলে সরলরৈখিক বা ক্রমহ্রাসমান জের পদ্ধতিতে অবচয় তালিকা ও জাবেদা দাখিলা দেখাও।",
-      "keywords": ["অবচয়", "সরলরৈখিক", "ক্রমহ্রাসমান জের", "ভগ্নাবশেষ মূল্য", "পুঞ্জীভূত অবচয়", "স্থায়ী সম্পদ"],
-      "solution": "সরলরৈখিক অবচয় = (অর্জনমূল্য + সংস্থাপন ব্যয় − ভগ্নাবশেষ মূল্য) ÷ আয়ুষ্কাল। ক্রমহ্রাসমান জের হার = (১ ÷ আয়ুষ্কাল) × ২ (দ্বিগুণ হার হলে) × প্রারম্ভিক বহিমূল্য।"
+      "keywords": [
+        "অবচয়",
+        "সরলরৈখিক",
+        "ক্রমহ্রাসমান জের",
+        "ভগ্নাবশেষ মূল্য",
+        "পুঞ্জীভূত অবচয়",
+        "স্থায়ী সম্পদ"
+      ],
+      "solution": "সরলরৈখিক অবচয় = (অর্জনমূল্য + সংস্থাপন ব্যয় − ভগ্নাবশেষ মূল্য) ÷ আয়ুষ্কাল। ক্রমহ্রাসমান জের হার = (১ ÷ আয়ুষ্কাল) × ২ (দ্বিগুণ হার হলে) × প্রারম্ভিক বহিমূল্য।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "হিসাববিজ্ঞান (১ম পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "ACC1-04",
@@ -154,12 +309,32 @@
       "type": "MCQ",
       "board": "Dhaka",
       "year": 2024,
-      "boards_repeated": ["Dhaka 2019", "Cumilla 2019", "Rajshahi 2021", "Dhaka 2022", "Barishal 2023", "Dhaka 2024", "Mymensingh 2025"],
-      "college_refs": ["Dhaka City College", "RAJUK Uttara Model College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Cumilla 2019",
+        "Rajshahi 2021",
+        "Dhaka 2022",
+        "Barishal 2023",
+        "Dhaka 2024",
+        "Mymensingh 2025"
+      ],
+      "college_refs": [
+        "Dhaka City College",
+        "RAJUK Uttara Model College"
+      ],
       "source": "Proyash Question Bank / Somadhan",
       "prompt": "মালিক কর্তৃক ব্যক্তিগত তহবিল হতে ব্যবসায় ঋণ পরিশোধ করলে হিসাব সমীকরণে কী প্রভাব পড়বে?",
-      "keywords": ["হিসাব সমীকরণ", "A=L+E", "মালিকানাস্বত্ব", "দায়", "সম্পদ"],
-      "solution": "উত্তর: দায় (L) হ্রাস পাবে এবং মালিকানাস্বত্ব/মূলধন (E) বৃদ্ধি পাবে; মোট সম্পদে (A) কোনো পরিবর্তন হবে না।"
+      "keywords": [
+        "হিসাব সমীকরণ",
+        "A=L+E",
+        "মালিকানাস্বত্ব",
+        "দায়",
+        "সম্পদ"
+      ],
+      "solution": "উত্তর: দায় (L) হ্রাস পাবে এবং মালিকানাস্বত্ব/মূলধন (E) বৃদ্ধি পাবে; মোট সম্পদে (A) কোনো পরিবর্তন হবে না।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "হিসাববিজ্ঞান (১ম পত্র)",
+      "type_bn": "বহুনির্বাচনী (MCQ)"
     },
     {
       "id": "ACC1-05",
@@ -171,12 +346,30 @@
       "type": "CQ",
       "board": "Chattogram",
       "year": 2023,
-      "boards_repeated": ["Chattogram 2019", "Sylhet 2021", "Dinajpur 2022", "Chattogram 2023", "Dhaka 2024", "Rajshahi 2025"],
-      "college_refs": ["Govt. Commerce College, Chattogram", "Notre Dame College (NDC)"],
+      "boards_repeated": [
+        "Chattogram 2019",
+        "Sylhet 2021",
+        "Dinajpur 2022",
+        "Chattogram 2023",
+        "Dhaka 2024",
+        "Rajshahi 2025"
+      ],
+      "college_refs": [
+        "Govt. Commerce College, Chattogram",
+        "Notre Dame College (NDC)"
+      ],
       "source": "Test Paper Supplement / Satt Academy",
       "prompt": "অসমন্বিত রেওয়ামিল ও সমন্বয় দফা হতে ১০ ঘরবিশিষ্ট কার্যপত্র (রেওয়ামিল, সমন্বয়, সমন্বিত রেওয়ামিল, আয় বিবরণী, আর্থিক অবস্থার বিবরণী) প্রস্তুত করো।",
-      "keywords": ["কার্যপত্র", "১০ ঘর", "সমন্বিত রেওয়ামিল", "সমাপনী দাখিলা"],
-      "solution": "সমন্বয় কলামে ডেবিট-ক্রেডিট সমান হওয়া আবশ্যক। আয় বিবরণীর নিট মুনাফা আর্থিক অবস্থার বিবরণীর ক্রেডিট দিকে বসবে।"
+      "keywords": [
+        "কার্যপত্র",
+        "১০ ঘর",
+        "সমন্বিত রেওয়ামিল",
+        "সমাপনী দাখিলা"
+      ],
+      "solution": "সমন্বয় কলামে ডেবিট-ক্রেডিট সমান হওয়া আবশ্যক। আয় বিবরণীর নিট মুনাফা আর্থিক অবস্থার বিবরণীর ক্রেডিট দিকে বসবে।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "হিসাববিজ্ঞান (১ম পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "ACC1-06",
@@ -188,12 +381,30 @@
       "type": "MCQ",
       "board": "Jashore",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Jashore 2020", "Cumilla 2021", "Rajshahi 2023", "Dhaka 2025", "Jashore 2025"],
-      "college_refs": ["Holy Cross College (HCC)", "Rajshahi College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Jashore 2020",
+        "Cumilla 2021",
+        "Rajshahi 2023",
+        "Dhaka 2025",
+        "Jashore 2025"
+      ],
+      "college_refs": [
+        "Holy Cross College (HCC)",
+        "Rajshahi College"
+      ],
       "source": "Proyash Question Bank",
       "prompt": "নিচের কোনটি রেওয়ামিলে অন্তর্ভুক্ত হয় না?",
-      "keywords": ["রেওয়ামিল", "প্রারম্ভিক নগদ", "সমাপনী মজুদ", "সম্ভাব্য দায়"],
-      "solution": "উত্তর: প্রারম্ভিক হাতে নগদ ও ব্যাংক জমা, সমাপনী মজুদ পণ্য (যদি সমন্বিত ক্রয় না থাকে) এবং সম্ভাব্য সম্পদ/দায় রেওয়ামিলে আসে না।"
+      "keywords": [
+        "রেওয়ামিল",
+        "প্রারম্ভিক নগদ",
+        "সমাপনী মজুদ",
+        "সম্ভাব্য দায়"
+      ],
+      "solution": "উত্তর: প্রারম্ভিক হাতে নগদ ও ব্যাংক জমা, সমাপনী মজুদ পণ্য (যদি সমন্বিত ক্রয় না থাকে) এবং সম্ভাব্য সম্পদ/দায় রেওয়ামিলে আসে না।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "হিসাববিজ্ঞান (১ম পত্র)",
+      "type_bn": "বহুনির্বাচনী (MCQ)"
     },
     {
       "id": "ACC2-01",
@@ -205,12 +416,33 @@
       "type": "CQ",
       "board": "Dhaka",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Dhaka 2021", "Cumilla 2022", "Dhaka 2023", "Rajshahi 2024", "Dhaka 2025", "Chattogram 2025"],
-      "college_refs": ["Notre Dame College (NDC)", "Dhaka City College", "Viqarunnisa Noon College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Dhaka 2021",
+        "Cumilla 2022",
+        "Dhaka 2023",
+        "Rajshahi 2024",
+        "Dhaka 2025",
+        "Chattogram 2025"
+      ],
+      "college_refs": [
+        "Notre Dame College (NDC)",
+        "Dhaka City College",
+        "Viqarunnisa Noon College"
+      ],
       "source": "Somadhan / Satt Academy / Test Paper Supplement",
       "prompt": "যৌথ মূলধনী কোম্পানির রেওয়ামিল ও সমন্বয় (প্রস্তাবিত লভ্যাংশ, সাধারণ সঞ্চিতিতে স্থানান্তর, আয়কর সঞ্চিতি) হতে সংরক্ষিত আয় বিবরণী ও আর্থিক অবস্থার বিবরণী তৈরি করো।",
-      "keywords": ["কোম্পানির আর্থিক বিবরণী", "সংরক্ষিত আয় বিবরণী", "লভ্যাংশ", "আয়কর সঞ্চিতি", "সাধারণ সঞ্চিতি"],
-      "solution": "কোম্পানি আইন ১৯৯৪ অনুযায়ী বাধ্যতামূলক ছক। সংরক্ষিত আয় বিবরণী: প্রারম্ভিক জের + কর-পরবর্তী নিট মুনাফা − অন্তর্বর্তীকালীন/প্রস্তাবিত লভ্যাংশ − সাধারণ সঞ্চিতি স্থানান্তর।"
+      "keywords": [
+        "কোম্পানির আর্থিক বিবরণী",
+        "সংরক্ষিত আয় বিবরণী",
+        "লভ্যাংশ",
+        "আয়কর সঞ্চিতি",
+        "সাধারণ সঞ্চিতি"
+      ],
+      "solution": "কোম্পানি আইন ১৯৯৪ অনুযায়ী বাধ্যতামূলক ছক। সংরক্ষিত আয় বিবরণী: প্রারম্ভিক জের + কর-পরবর্তী নিট মুনাফা − অন্তর্বর্তীকালীন/প্রস্তাবিত লভ্যাংশ − সাধারণ সঞ্চিতি স্থানান্তর।",
+      "paper_bn": "২য় পত্র",
+      "book_name": "হিসাববিজ্ঞান (২য় পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "ACC2-02",
@@ -222,12 +454,33 @@
       "type": "CQ",
       "board": "Cumilla",
       "year": 2024,
-      "boards_repeated": ["Dhaka 2019", "Rajshahi 2021", "Cumilla 2022", "Jashore 2023", "Cumilla 2024", "Dhaka 2024", "Sylhet 2025"],
-      "college_refs": ["RAJUK Uttara Model College", "Holy Cross College (HCC)"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Rajshahi 2021",
+        "Cumilla 2022",
+        "Jashore 2023",
+        "Cumilla 2024",
+        "Dhaka 2024",
+        "Sylhet 2025"
+      ],
+      "college_refs": [
+        "RAJUK Uttara Model College",
+        "Holy Cross College (HCC)"
+      ],
       "source": "Satt Academy / Test Paper Supplement",
       "prompt": "অতিরিক্ত আবেদনের টাকা ফেরতসহ অধিহার বা অবহারে শেয়ার ইস্যুর প্রয়োজনীয় জাবেদা ও আর্থিক অবস্থার বিবরণী প্রস্তুত করো।",
-      "keywords": ["শেয়ার ইস্যু", "অধিহার", "অবহার", "সমহার", "অতিরিক্ত আবেদন", "ব্যাংক হিসাব"],
-      "solution": "অধিহার সবসময় মূলধনের সাথে ক্রেডিট (সঞ্চিতি ও উদ্বৃত্তে বসে); অবহার ডেবিট (অসমন্বিত ব্যয়ে বসে)। অতিরিক্ত আবেদনের টাকা ফেরত দিলে শেয়ার আবেদন ডেবিট ও ব্যাংক ক্রেডিট।"
+      "keywords": [
+        "শেয়ার ইস্যু",
+        "অধিহার",
+        "অবহার",
+        "সমহার",
+        "অতিরিক্ত আবেদন",
+        "ব্যাংক হিসাব"
+      ],
+      "solution": "অধিহার সবসময় মূলধনের সাথে ক্রেডিট (সঞ্চিতি ও উদ্বৃত্তে বসে); অবহার ডেবিট (অসমন্বিত ব্যয়ে বসে)। অতিরিক্ত আবেদনের টাকা ফেরত দিলে শেয়ার আবেদন ডেবিট ও ব্যাংক ক্রেডিট।",
+      "paper_bn": "২য় পত্র",
+      "book_name": "হিসাববিজ্ঞান (২য় পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "ACC2-03",
@@ -239,12 +492,35 @@
       "type": "CQ",
       "board": "Rajshahi",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Cumilla 2020", "Rajshahi 2021", "Chattogram 2022", "Dhaka 2023", "Jashore 2024", "Rajshahi 2025", "Dhaka 2025"],
-      "college_refs": ["Govt. Commerce College, Chattogram", "Notre Dame College (NDC)", "Rajshahi College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Cumilla 2020",
+        "Rajshahi 2021",
+        "Chattogram 2022",
+        "Dhaka 2023",
+        "Jashore 2024",
+        "Rajshahi 2025",
+        "Dhaka 2025"
+      ],
+      "college_refs": [
+        "Govt. Commerce College, Chattogram",
+        "Notre Dame College (NDC)",
+        "Rajshahi College"
+      ],
       "source": "Somadhan / Proyash Question Bank",
       "prompt": "আর্থিক বিবরণী থেকে চলতি অনুপাত, ত্বরিত অনুপাত, মজুদ আবর্তন অনুপাত এবং দায়-মালিকানা অনুপাত নির্ণয় করে প্রতিষ্ঠানের তারল্য ও সচ্ছলতা মন্তব্য করো।",
-      "keywords": ["অনুপাত বিশ্লেষণ", "চলতি অনুপাত", "ত্বরিত অনুপাত", "মজুদ আবর্তন", "আদর্শ মান", "তারল্য"],
-      "solution": "আদর্শ মান: চলতি অনুপাত ২:১, ত্বরিত (অগ্নিপরীক্ষা) অনুপাত ১:১, দায়-মালিকানা অনুপাত ১:১ (বা ০.৫:১)। ত্বরিত সম্পদ = চলতি সম্পদ − (মজুদ পণ্য + অগ্রিম খরচ)।"
+      "keywords": [
+        "অনুপাত বিশ্লেষণ",
+        "চলতি অনুপাত",
+        "ত্বরিত অনুপাত",
+        "মজুদ আবর্তন",
+        "আদর্শ মান",
+        "তারল্য"
+      ],
+      "solution": "আদর্শ মান: চলতি অনুপাত ২:১, ত্বরিত (অগ্নিপরীক্ষা) অনুপাত ১:১, দায়-মালিকানা অনুপাত ১:১ (বা ০.৫:১)। ত্বরিত সম্পদ = চলতি সম্পদ − (মজুদ পণ্য + অগ্রিম খরচ)।",
+      "paper_bn": "২য় পত্র",
+      "book_name": "হিসাববিজ্ঞান (২য় পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "ACC2-04",
@@ -256,12 +532,31 @@
       "type": "CQ",
       "board": "Dinajpur",
       "year": 2024,
-      "boards_repeated": ["Dhaka 2019", "Dinajpur 2021", "Sylhet 2022", "Chattogram 2023", "Dinajpur 2024", "Cumilla 2025"],
-      "college_refs": ["Dhaka City College", "RAJUK Uttara Model College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Dinajpur 2021",
+        "Sylhet 2022",
+        "Chattogram 2023",
+        "Dinajpur 2024",
+        "Cumilla 2025"
+      ],
+      "college_refs": [
+        "Dhaka City College",
+        "RAJUK Uttara Model College"
+      ],
       "source": "Satt Academy / Test Paper Supplement",
       "prompt": "ব্যবহৃত কাঁচামাল, প্রত্যক্ষ মজুরি, কারখানা ও অফিস উপরিব্যয় থেকে উৎপাদন ব্যয় বিবরণী ও বিক্রয়মূল্য নির্ণয় করো।",
-      "keywords": ["উৎপাদন ব্যয়", "মুখ্য ব্যয়", "কারখানা উপরিব্যয়", "ব্যবহৃত কাঁচামাল", "বিক্রয়মূল্য"],
-      "solution": "মুখ্য ব্যয় = ব্যবহৃত কাঁচামাল + প্রত্যক্ষ মজুরি + প্রত্যক্ষ খরচ। উৎপাদন ব্যয় = মুখ্য ব্যয় + কারখানা উপরিব্যয় ± চলতি কার্যের সমন্বয়।"
+      "keywords": [
+        "উৎপাদন ব্যয়",
+        "মুখ্য ব্যয়",
+        "কারখানা উপরিব্যয়",
+        "ব্যবহৃত কাঁচামাল",
+        "বিক্রয়মূল্য"
+      ],
+      "solution": "মুখ্য ব্যয় = ব্যবহৃত কাঁচামাল + প্রত্যক্ষ মজুরি + প্রত্যক্ষ খরচ। উৎপাদন ব্যয় = মুখ্য ব্যয় + কারখানা উপরিব্যয় ± চলতি কার্যের সমন্বয়।",
+      "paper_bn": "২য় পত্র",
+      "book_name": "হিসাববিজ্ঞান (২য় পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "ACC2-05",
@@ -273,12 +568,31 @@
       "type": "CQ",
       "board": "Sylhet",
       "year": 2025,
-      "boards_repeated": ["Jashore 2019", "Rajshahi 2021", "Dhaka 2022", "Sylhet 2023", "Cumilla 2024", "Sylhet 2025"],
-      "college_refs": ["Holy Cross College (HCC)", "Notre Dame College (NDC)"],
+      "boards_repeated": [
+        "Jashore 2019",
+        "Rajshahi 2021",
+        "Dhaka 2022",
+        "Sylhet 2023",
+        "Cumilla 2024",
+        "Sylhet 2025"
+      ],
+      "college_refs": [
+        "Holy Cross College (HCC)",
+        "Notre Dame College (NDC)"
+      ],
       "source": "Somadhan / Satt Academy",
       "prompt": "ক্রয় ও ইস্যু তথ্য থেকে FIFO (আগে আসলে আগে যাবে) ও ভারযুক্ত গড় পদ্ধতিতে মাল খতিয়ান এবং সমাপনী মজুদের মূল্য নির্ণয় করো।",
-      "keywords": ["FIFO", "মাল খতিয়ান", "ভারযুক্ত গড়", "সমাপনী মজুদ", "ইস্যু"],
-      "solution": "দর বৃদ্ধির বাজারে FIFO পদ্ধতিতে সমাপনী মজুদের মূল্য ও মুনাফা বেশি হয় এবং ভারযুক্ত গড়ে মাঝামাঝি থাকে। ইস্যুর সময় ঘাটতি হলে তা ক্ষতির ঘরে দেখাতে হয়।"
+      "keywords": [
+        "FIFO",
+        "মাল খতিয়ান",
+        "ভারযুক্ত গড়",
+        "সমাপনী মজুদ",
+        "ইস্যু"
+      ],
+      "solution": "দর বৃদ্ধির বাজারে FIFO পদ্ধতিতে সমাপনী মজুদের মূল্য ও মুনাফা বেশি হয় এবং ভারযুক্ত গড়ে মাঝামাঝি থাকে। ইস্যুর সময় ঘাটতি হলে তা ক্ষতির ঘরে দেখাতে হয়।",
+      "paper_bn": "২য় পত্র",
+      "book_name": "হিসাববিজ্ঞান (২য় পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "FIN1-01",
@@ -290,12 +604,38 @@
       "type": "CQ",
       "board": "Dhaka",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Rajshahi 2019", "Cumilla 2021", "Dhaka 2022", "Jashore 2023", "Dhaka 2024", "Chattogram 2024", "Dhaka 2025", "Rajshahi 2025"],
-      "college_refs": ["Notre Dame College (NDC)", "Dhaka City College", "Viqarunnisa Noon College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Rajshahi 2019",
+        "Cumilla 2021",
+        "Dhaka 2022",
+        "Jashore 2023",
+        "Dhaka 2024",
+        "Chattogram 2024",
+        "Dhaka 2025",
+        "Rajshahi 2025"
+      ],
+      "college_refs": [
+        "Notre Dame College (NDC)",
+        "Dhaka City College",
+        "Viqarunnisa Noon College"
+      ],
       "source": "Somadhan / Satt Academy / Test Paper Supplement",
       "prompt": "একাধিক ব্যাংকের চক্রবৃদ্ধি সুদের হার (EAR) তুলনা এবং ভবিষ্যৎ/বর্তমান বৃত্তি (Annuity) নির্ণয়ের মাধ্যমে সর্বোত্তম বিনিয়োগ বিকল্প সুপারিশ করো।",
-      "keywords": ["অর্থের সময়মূল্য", "EAR", "প্রকৃত সুদের হার", "PV", "FV", "বার্ষিক বৃত্তি", "চক্রবৃদ্ধি", "বাট্টাকরণ"],
-      "solution": "FV = PV × (1 + i/m)^(n×m); EAR = (1 + i/m)^m − 1; সাধারণ বৃত্তির FV = A × [((1+i)^n − 1) / i]। অগ্রিম বৃত্তি হলে সাধারণ সূত্রের সাথে (1+i) গুণ করতে হবে।"
+      "keywords": [
+        "অর্থের সময়মূল্য",
+        "EAR",
+        "প্রকৃত সুদের হার",
+        "PV",
+        "FV",
+        "বার্ষিক বৃত্তি",
+        "চক্রবৃদ্ধি",
+        "বাট্টাকরণ"
+      ],
+      "solution": "FV = PV × (1 + i/m)^(n×m); EAR = (1 + i/m)^m − 1; সাধারণ বৃত্তির FV = A × [((1+i)^n − 1) / i]। অগ্রিম বৃত্তি হলে সাধারণ সূত্রের সাথে (1+i) গুণ করতে হবে।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "ফিন্যান্স, ব্যাংকিং ও বিমা (১ম পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "FIN1-02",
@@ -307,12 +647,35 @@
       "type": "CQ",
       "board": "Chattogram",
       "year": 2024,
-      "boards_repeated": ["Dhaka 2019", "Chattogram 2020", "Cumilla 2021", "Rajshahi 2022", "Dhaka 2023", "Chattogram 2024", "Dinajpur 2025", "Dhaka 2025"],
-      "college_refs": ["Govt. Commerce College, Chattogram", "RAJUK Uttara Model College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Chattogram 2020",
+        "Cumilla 2021",
+        "Rajshahi 2022",
+        "Dhaka 2023",
+        "Chattogram 2024",
+        "Dinajpur 2025",
+        "Dhaka 2025"
+      ],
+      "college_refs": [
+        "Govt. Commerce College, Chattogram",
+        "RAJUK Uttara Model College"
+      ],
       "source": "Somadhan / Satt Academy",
       "prompt": "প্রকল্প ক ও প্রকল্প খ এর প্রাক্কলিত নগদ প্রবাহ থেকে পে-ব্যাক সময় (PBP), গড় মুনাফার হার (ARR) ও নিট বর্তমান মূল্য (NPV) নির্ণয় করে গ্রহণযোগ্য প্রকল্প বাছাই করো।",
-      "keywords": ["মূলধন বাজেটিং", "NPV", "PBP", "ARR", "নগদ প্রবাহ", "অবচয়", "নিট বর্তমান মূল্য"],
-      "solution": "CFAT = কর-পরবর্তী নিট মুনাফা + অবচয়। NPV = Σ [CFAT_t / (1+k)^t] − NCO। NPV > 0 হলে প্রকল্প গ্রহণযোগ্য; দুটি প্রকল্পের ক্ষেত্রে যার NPV বেশি সেটি উত্তম।"
+      "keywords": [
+        "মূলধন বাজেটিং",
+        "NPV",
+        "PBP",
+        "ARR",
+        "নগদ প্রবাহ",
+        "অবচয়",
+        "নিট বর্তমান মূল্য"
+      ],
+      "solution": "CFAT = কর-পরবর্তী নিট মুনাফা + অবচয়। NPV = Σ [CFAT_t / (1+k)^t] − NCO। NPV > 0 হলে প্রকল্প গ্রহণযোগ্য; দুটি প্রকল্পের ক্ষেত্রে যার NPV বেশি সেটি উত্তম।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "ফিন্যান্স, ব্যাংকিং ও বিমা (১ম পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "FIN1-03",
@@ -324,12 +687,33 @@
       "type": "CQ",
       "board": "Cumilla",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Jashore 2020", "Cumilla 2022", "Dhaka 2023", "Rajshahi 2024", "Cumilla 2025", "Sylhet 2025"],
-      "college_refs": ["Notre Dame College (NDC)", "Holy Cross College (HCC)"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Jashore 2020",
+        "Cumilla 2022",
+        "Dhaka 2023",
+        "Rajshahi 2024",
+        "Cumilla 2025",
+        "Sylhet 2025"
+      ],
+      "college_refs": [
+        "Notre Dame College (NDC)",
+        "Holy Cross College (HCC)"
+      ],
       "source": "Proyash Question Bank / Satt Academy",
       "prompt": "সম্ভাবনা বিন্যাস দেওয়া থাকলে দুটি শেয়ারের প্রত্যাশিত আয়, আদর্শ বিচ্যুতি (σ) এবং বিভেদাঙ্ক (CV) নির্ণয় করে কোনটিতে বিনিয়োগ কম ঝুঁকিপূর্ণ তা বিশ্লেষণ করো।",
-      "keywords": ["ঝুঁকি", "পরিমিত ব্যবধান", "আদর্শ বিচ্যুতি", "বিভেদাঙ্ক", "CV", "প্রত্যাশিত আয়"],
-      "solution": "E(R) = Σ(R × P); σ = √[Σ(R − E(R))² × P]; CV = σ ÷ E(R)। দুটি প্রকল্পের গড় আয় ভিন্ন হলে সিদ্ধান্ত অবশ্যই CV দিয়ে নিতে হবে—যার CV কম, সেটি উত্তম।"
+      "keywords": [
+        "ঝুঁকি",
+        "পরিমিত ব্যবধান",
+        "আদর্শ বিচ্যুতি",
+        "বিভেদাঙ্ক",
+        "CV",
+        "প্রত্যাশিত আয়"
+      ],
+      "solution": "E(R) = Σ(R × P); σ = √[Σ(R − E(R))² × P]; CV = σ ÷ E(R)। দুটি প্রকল্পের গড় আয় ভিন্ন হলে সিদ্ধান্ত অবশ্যই CV দিয়ে নিতে হবে—যার CV কম, সেটি উত্তম।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "ফিন্যান্স, ব্যাংকিং ও বিমা (১ম পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "FIN1-04",
@@ -341,12 +725,32 @@
       "type": "CQ",
       "board": "Jashore",
       "year": 2024,
-      "boards_repeated": ["Dhaka 2020", "Jashore 2021", "Cumilla 2022", "Chattogram 2023", "Jashore 2024", "Dhaka 2025"],
-      "college_refs": ["Rajshahi College", "Dhaka City College"],
+      "boards_repeated": [
+        "Dhaka 2020",
+        "Jashore 2021",
+        "Cumilla 2022",
+        "Chattogram 2023",
+        "Jashore 2024",
+        "Dhaka 2025"
+      ],
+      "college_refs": [
+        "Rajshahi College",
+        "Dhaka City College"
+      ],
       "source": "Test Paper Supplement / Somadhan",
       "prompt": "কর হার, লভ্যাংশ প্রবৃদ্ধি হার ও মূলধন কাঠামোর অনুপাত থেকে ভারযুক্ত গড় মূলধন ব্যয় (WACC) নির্ণয় করো।",
-      "keywords": ["মূলধন ব্যয়", "WACC", "Kd", "Ke", "Kp", "লভ্যাংশ প্রবৃদ্ধি"],
-      "solution": "Kd(after tax) = I × (1 − T); Kp = Dp / NSV; Ke = (D1 / P0) + g (যেখানে D1 = D0(1+g)); WACC = (Wd × Kd) + (Wp × Kp) + (We × Ke)।"
+      "keywords": [
+        "মূলধন ব্যয়",
+        "WACC",
+        "Kd",
+        "Ke",
+        "Kp",
+        "লভ্যাংশ প্রবৃদ্ধি"
+      ],
+      "solution": "Kd(after tax) = I × (1 − T); Kp = Dp / NSV; Ke = (D1 / P0) + g (যেখানে D1 = D0(1+g)); WACC = (Wd × Kd) + (Wp × Kp) + (We × Ke)।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "ফিন্যান্স, ব্যাংকিং ও বিমা (১ম পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "FIN1-05",
@@ -358,12 +762,30 @@
       "type": "MCQ",
       "board": "Rajshahi",
       "year": 2024,
-      "boards_repeated": ["Dhaka 2019", "Cumilla 2021", "Rajshahi 2022", "Dhaka 2023", "Rajshahi 2024", "Barishal 2025"],
-      "college_refs": ["Notre Dame College (NDC)", "RAJUK Uttara Model College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Cumilla 2021",
+        "Rajshahi 2022",
+        "Dhaka 2023",
+        "Rajshahi 2024",
+        "Barishal 2025"
+      ],
+      "college_refs": [
+        "Notre Dame College (NDC)",
+        "RAJUK Uttara Model College"
+      ],
       "source": "Proyash Question Bank",
       "prompt": "অর্থায়নের আধুনিক ও গ্রহণযোগ্য মূল লক্ষ্য কোনটি যা অর্থের সময়মূল্য ও ঝুঁকি বিবেচনা করে?",
-      "keywords": ["সম্পদ সর্বাধিকীকরণ", "মুনাফা সর্বাধিকীকরণ", "অর্থায়নের লক্ষ্য", "ঝুঁকি"],
-      "solution": "উত্তর: সম্পদ সর্বাধিকীকরণ (Wealth Maximization) — এটি নগদ প্রবাহ, অর্থের সময়মূল্য ও ঝুঁকি তিনটিই বিবেচনা করে।"
+      "keywords": [
+        "সম্পদ সর্বাধিকীকরণ",
+        "মুনাফা সর্বাধিকীকরণ",
+        "অর্থায়নের লক্ষ্য",
+        "ঝুঁকি"
+      ],
+      "solution": "উত্তর: সম্পদ সর্বাধিকীকরণ (Wealth Maximization) — এটি নগদ প্রবাহ, অর্থের সময়মূল্য ও ঝুঁকি তিনটিই বিবেচনা করে।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "ফিন্যান্স, ব্যাংকিং ও বিমা (১ম পত্র)",
+      "type_bn": "বহুনির্বাচনী (MCQ)"
     },
     {
       "id": "FIN2-01",
@@ -375,12 +797,34 @@
       "type": "CQ",
       "board": "Dhaka",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Sylhet 2021", "Cumilla 2022", "Dhaka 2023", "Rajshahi 2024", "Dhaka 2025", "Mymensingh 2025"],
-      "college_refs": ["Notre Dame College (NDC)", "Viqarunnisa Noon College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Sylhet 2021",
+        "Cumilla 2022",
+        "Dhaka 2023",
+        "Rajshahi 2024",
+        "Dhaka 2025",
+        "Mymensingh 2025"
+      ],
+      "college_refs": [
+        "Notre Dame College (NDC)",
+        "Viqarunnisa Noon College"
+      ],
       "source": "Somadhan / Satt Academy / Test Paper Supplement",
       "prompt": "মুদ্রাস্ফীতি নিয়ন্ত্রণে কেন্দ্রীয় ব্যাংক কর্তৃক ব্যাংক হার নীতি, খোলাবাজার নীতি ও জমার হার পরিবর্তন (CRR/SLR) পদ্ধতির কার্যকর ভূমিকা বিশ্লেষণ করো।",
-      "keywords": ["কেন্দ্রীয় ব্যাংক", "ঋণ নিয়ন্ত্রণ", "ব্যাংক হার", "খোলাবাজার নীতি", "CRR", "SLR", "মুদ্রাস্ফীতি"],
-      "solution": "মুদ্রাস্ফীতির সময় কেন্দ্রীয় ব্যাংক ব্যাংক হার বাড়ায়, বন্ড/সিকিউরিটি বিক্রি করে এবং CRR/SLR বৃদ্ধি করে বাজারে অর্থের সরবরাহ কমায়।"
+      "keywords": [
+        "কেন্দ্রীয় ব্যাংক",
+        "ঋণ নিয়ন্ত্রণ",
+        "ব্যাংক হার",
+        "খোলাবাজার নীতি",
+        "CRR",
+        "SLR",
+        "মুদ্রাস্ফীতি"
+      ],
+      "solution": "মুদ্রাস্ফীতির সময় কেন্দ্রীয় ব্যাংক ব্যাংক হার বাড়ায়, বন্ড/সিকিউরিটি বিক্রি করে এবং CRR/SLR বৃদ্ধি করে বাজারে অর্থের সরবরাহ কমায়।",
+      "paper_bn": "২য় পত্র",
+      "book_name": "ফিন্যান্স, ব্যাংকিং ও বিমা (২য় পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "FIN2-02",
@@ -392,12 +836,31 @@
       "type": "CQ",
       "board": "Barishal",
       "year": 2024,
-      "boards_repeated": ["Dhaka 2019", "Cumilla 2021", "Jashore 2022", "Barishal 2024", "Chattogram 2024", "Dhaka 2025"],
-      "college_refs": ["Govt. Commerce College, Chattogram", "Dhaka City College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Cumilla 2021",
+        "Jashore 2022",
+        "Barishal 2024",
+        "Chattogram 2024",
+        "Dhaka 2025"
+      ],
+      "college_refs": [
+        "Govt. Commerce College, Chattogram",
+        "Dhaka City College"
+      ],
       "source": "Satt Academy / Proyash Question Bank",
       "prompt": "সাধারণ ও বিশেষ দাগকাটা চেকের নিরাপত্তা সুবিধা এবং কোন কোন কারণে ব্যাংক চেক প্রত্যাখ্যান (Dishonor) করতে পারে তা ব্যাখ্যা করো।",
-      "keywords": ["দাগকাটা চেক", "চেক প্রত্যাখ্যান", "বিনিময় বিল", "হুকুম চেক", "বাহক চেক"],
-      "solution": "দাগকাটা চেকের টাকা সরাসরি কাউন্টারে নগদে পাওয়া যায় না; হিসাবের মাধ্যমে সংগ্রহ করতে হয়। প্রত্যাখ্যানের প্রধান কারণ: অপর্যাপ্ত তহবিল, স্বাক্ষরের অমিল, তারিখ বাসি/অগ্রিম, ঘষামাজা।"
+      "keywords": [
+        "দাগকাটা চেক",
+        "চেক প্রত্যাখ্যান",
+        "বিনিময় বিল",
+        "হুকুম চেক",
+        "বাহক চেক"
+      ],
+      "solution": "দাগকাটা চেকের টাকা সরাসরি কাউন্টারে নগদে পাওয়া যায় না; হিসাবের মাধ্যমে সংগ্রহ করতে হয়। প্রত্যাখ্যানের প্রধান কারণ: অপর্যাপ্ত তহবিল, স্বাক্ষরের অমিল, তারিখ বাসি/অগ্রিম, ঘষামাজা।",
+      "paper_bn": "২য় পত্র",
+      "book_name": "ফিন্যান্স, ব্যাংকিং ও বিমা (২য় পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "FIN2-03",
@@ -409,12 +872,30 @@
       "type": "MCQ",
       "board": "Dhaka",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Rajshahi 2021", "Cumilla 2022", "Sylhet 2023", "Dhaka 2024", "Dhaka 2025"],
-      "college_refs": ["Holy Cross College (HCC)", "RAJUK Uttara Model College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Rajshahi 2021",
+        "Cumilla 2022",
+        "Sylhet 2023",
+        "Dhaka 2024",
+        "Dhaka 2025"
+      ],
+      "college_refs": [
+        "Holy Cross College (HCC)",
+        "RAJUK Uttara Model College"
+      ],
       "source": "Proyash Question Bank / Somadhan",
       "prompt": "কোন বিমাকে 'ক্ষতিপূরণের চুক্তি' বলা হয় না এবং কেন?",
-      "keywords": ["জীবন বিমা", "ক্ষতিপূরণের চুক্তি", "বিমাযোগ্য স্বার্থ", "মেয়াদী বিমাপত্র"],
-      "solution": "উত্তর: জীবন বিমা — মানুষের জীবনের আর্থিক ক্ষতি পরিমাপযোগ্য নয়, তাই এটি নিশ্চয়তার চুক্তি; ক্ষতিপূরণের চুক্তি নয়।"
+      "keywords": [
+        "জীবন বিমা",
+        "ক্ষতিপূরণের চুক্তি",
+        "বিমাযোগ্য স্বার্থ",
+        "মেয়াদী বিমাপত্র"
+      ],
+      "solution": "উত্তর: জীবন বিমা — মানুষের জীবনের আর্থিক ক্ষতি পরিমাপযোগ্য নয়, তাই এটি নিশ্চয়তার চুক্তি; ক্ষতিপূরণের চুক্তি নয়।",
+      "paper_bn": "২য় পত্র",
+      "book_name": "ফিন্যান্স, ব্যাংকিং ও বিমা (২য় পত্র)",
+      "type_bn": "বহুনির্বাচনী (MCQ)"
     },
     {
       "id": "MGT1-01",
@@ -426,12 +907,31 @@
       "type": "CQ",
       "board": "Dhaka",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Rajshahi 2020", "Cumilla 2022", "Dhaka 2023", "Jashore 2024", "Dhaka 2025"],
-      "college_refs": ["Notre Dame College (NDC)", "Dhaka City College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Rajshahi 2020",
+        "Cumilla 2022",
+        "Dhaka 2023",
+        "Jashore 2024",
+        "Dhaka 2025"
+      ],
+      "college_refs": [
+        "Notre Dame College (NDC)",
+        "Dhaka City College"
+      ],
       "source": "Somadhan / Test Paper Supplement",
       "prompt": "চুক্তির অবর্তমানে ১৯৩২ সালের অংশীদারি আইনের বিধান এবং ঘুমন্ত, নামমাত্র ও প্রতিবন্ধ অংশীদারের দায় ব্যাখ্যা করো।",
-      "keywords": ["অংশীদারি ব্যবসায়", "চুক্তিপত্র", "১৯৩২ সালের আইন", "নামমাত্র অংশীদার", "সীমিত অংশীদার"],
-      "solution": "চুক্তি না থাকলে লাভ-ক্ষতি সমান হারে বণ্টন, মূলধন ও উত্তোলনে সুদ নেই, ঋণের ওপর ৬% হারে সুদ প্রদেয় এবং কোনো বেতন নেই।"
+      "keywords": [
+        "অংশীদারি ব্যবসায়",
+        "চুক্তিপত্র",
+        "১৯৩২ সালের আইন",
+        "নামমাত্র অংশীদার",
+        "সীমিত অংশীদার"
+      ],
+      "solution": "চুক্তি না থাকলে লাভ-ক্ষতি সমান হারে বণ্টন, মূলধন ও উত্তোলনে সুদ নেই, ঋণের ওপর ৬% হারে সুদ প্রদেয় এবং কোনো বেতন নেই।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা (১ম পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "MGT1-02",
@@ -443,12 +943,33 @@
       "type": "CQ",
       "board": "Cumilla",
       "year": 2024,
-      "boards_repeated": ["Dhaka 2019", "Cumilla 2020", "Chattogram 2021", "Rajshahi 2023", "Cumilla 2024", "Dhaka 2024", "Sylhet 2025"],
-      "college_refs": ["Holy Cross College (HCC)", "RAJUK Uttara Model College", "Govt. Commerce College, Chattogram"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Cumilla 2020",
+        "Chattogram 2021",
+        "Rajshahi 2023",
+        "Cumilla 2024",
+        "Dhaka 2024",
+        "Sylhet 2025"
+      ],
+      "college_refs": [
+        "Holy Cross College (HCC)",
+        "RAJUK Uttara Model College",
+        "Govt. Commerce College, Chattogram"
+      ],
       "source": "Satt Academy / Test Paper Supplement",
       "prompt": "কোম্পানির প্রধান দলিল স্মারকলিপির ৬টি ধারা (নাম, অবস্থান, উদ্দেশ্য, দায়, মূলধন, সম্মতি) এবং পরিমেল নিয়মাবলির পার্থক্য বিশ্লেষণ করো।",
-      "keywords": ["স্মারকলিপি", "পরিমেল নিয়মাবলি", "পাবলিক কোম্পানি", "প্রাইভেট কোম্পানি", "কোম্পানি আইন ১৯৯৪"],
-      "solution": "স্মারকলিপি কোম্পানির সনদ বা সংবিধান (বাইরের পক্ষের সাথে সম্পর্ক); পরিমেল নিয়মাবলি অভ্যন্তরীণ পরিচালনার দলিল। প্রাইভেট সদস্য: ২–৫০ জন, পাবলিক: ৭ থেকে শেয়ার দ্বারা সীমাবদ্ধ।"
+      "keywords": [
+        "স্মারকলিপি",
+        "পরিমেল নিয়মাবলি",
+        "পাবলিক কোম্পানি",
+        "প্রাইভেট কোম্পানি",
+        "কোম্পানি আইন ১৯৯৪"
+      ],
+      "solution": "স্মারকলিপি কোম্পানির সনদ বা সংবিধান (বাইরের পক্ষের সাথে সম্পর্ক); পরিমেল নিয়মাবলি অভ্যন্তরীণ পরিচালনার দলিল। প্রাইভেট সদস্য: ২–৫০ জন, পাবলিক: ৭ থেকে শেয়ার দ্বারা সীমাবদ্ধ।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা (১ম পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "MGT1-03",
@@ -460,12 +981,30 @@
       "type": "MCQ",
       "board": "Chattogram",
       "year": 2024,
-      "boards_repeated": ["Dhaka 2019", "Chattogram 2021", "Cumilla 2022", "Dhaka 2023", "Chattogram 2024", "Dinajpur 2025"],
-      "college_refs": ["Viqarunnisa Noon College", "Rajshahi College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Chattogram 2021",
+        "Cumilla 2022",
+        "Dhaka 2023",
+        "Chattogram 2024",
+        "Dinajpur 2025"
+      ],
+      "college_refs": [
+        "Viqarunnisa Noon College",
+        "Rajshahi College"
+      ],
       "source": "Proyash Question Bank",
       "prompt": "ভোক্তাদের আয় ও সঞ্চয় প্রবণতা ব্যবসায় পরিবেশের কোন উপাদানের অন্তর্ভুক্ত?",
-      "keywords": ["ব্যবসায় পরিবেশ", "অর্থনৈতিক পরিবেশ", "রাজনৈতিক পরিবেশ", "সামাজিক পরিবেশ"],
-      "solution": "উত্তর: অর্থনৈতিক পরিবেশ (আয়, সঞ্চয়, মূলধন, অর্থ ও ব্যাংক ব্যবস্থা)।"
+      "keywords": [
+        "ব্যবসায় পরিবেশ",
+        "অর্থনৈতিক পরিবেশ",
+        "রাজনৈতিক পরিবেশ",
+        "সামাজিক পরিবেশ"
+      ],
+      "solution": "উত্তর: অর্থনৈতিক পরিবেশ (আয়, সঞ্চয়, মূলধন, অর্থ ও ব্যাংক ব্যবস্থা)।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা (১ম পত্র)",
+      "type_bn": "বহুনির্বাচনী (MCQ)"
     },
     {
       "id": "MGT2-01",
@@ -477,12 +1016,35 @@
       "type": "CQ",
       "board": "Dhaka",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Rajshahi 2020", "Cumilla 2021", "Dhaka 2022", "Chattogram 2023", "Dhaka 2024", "Dhaka 2025", "Jashore 2025"],
-      "college_refs": ["Notre Dame College (NDC)", "Holy Cross College (HCC)", "Dhaka City College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Rajshahi 2020",
+        "Cumilla 2021",
+        "Dhaka 2022",
+        "Chattogram 2023",
+        "Dhaka 2024",
+        "Dhaka 2025",
+        "Jashore 2025"
+      ],
+      "college_refs": [
+        "Notre Dame College (NDC)",
+        "Holy Cross College (HCC)",
+        "Dhaka City College"
+      ],
       "source": "Somadhan / Satt Academy / Test Paper Supplement",
       "prompt": "উদ্দীপকের প্রতিষ্ঠানে একাধিক বসের আদেশে বিশৃঙ্খলা সৃষ্টি হলে ফেয়লের কোন নীতি লঙ্ঘিত হয়েছে এবং সমাধানের উপায় কী?",
-      "keywords": ["হেনরি ফেয়ল", "১৪টি নীতি", "আদেশের ঐক্য", "নির্দেশনার ঐক্য", "জোড়াময় শিকল", "কেন্দ্রীকরণ"],
-      "solution": "আদেশের ঐক্য: একজন কর্মী একই সময়ে একজন ঊর্ধ্বতনের কাছ থেকেই আদেশ পাবে। নির্দেশনার ঐক্য: এক উদ্দেশ্যের সকল কাজের জন্য একজন প্রধান ও একটি পরিকল্পনা।"
+      "keywords": [
+        "হেনরি ফেয়ল",
+        "১৪টি নীতি",
+        "আদেশের ঐক্য",
+        "নির্দেশনার ঐক্য",
+        "জোড়াময় শিকল",
+        "কেন্দ্রীকরণ"
+      ],
+      "solution": "আদেশের ঐক্য: একজন কর্মী একই সময়ে একজন ঊর্ধ্বতনের কাছ থেকেই আদেশ পাবে। নির্দেশনার ঐক্য: এক উদ্দেশ্যের সকল কাজের জন্য একজন প্রধান ও একটি পরিকল্পনা।",
+      "paper_bn": "২য় পত্র",
+      "book_name": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা (২য় পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "MGT2-02",
@@ -494,12 +1056,30 @@
       "type": "CQ",
       "board": "Rajshahi",
       "year": 2024,
-      "boards_repeated": ["Dhaka 2019", "Rajshahi 2021", "Cumilla 2022", "Sylhet 2023", "Rajshahi 2024", "Dinajpur 2025"],
-      "college_refs": ["RAJUK Uttara Model College", "Rajshahi College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Rajshahi 2021",
+        "Cumilla 2022",
+        "Sylhet 2023",
+        "Rajshahi 2024",
+        "Dinajpur 2025"
+      ],
+      "college_refs": [
+        "RAJUK Uttara Model College",
+        "Rajshahi College"
+      ],
       "source": "Satt Academy / Proyash Question Bank",
       "prompt": "অধস্তনদের মতামত গ্রহণ করে সিদ্ধান্ত নেওয়ার নেতৃত্বের ধরন শনাক্ত করো এবং এর কার্যকারিতা ব্যাখ্যা করো।",
-      "keywords": ["নেতৃত্ব", "গণতান্ত্রিক নেতৃত্ব", "স্বৈরতান্ত্রিক নেতৃত্ব", "লাগামহীন নেতৃত্ব"],
-      "solution": "গণতান্ত্রিক (পরামর্শমূলক) নেতৃত্বে কর্মীদের মনোবল ও উৎপাদনশীলতা বৃদ্ধি পায়; জরুরি পরিস্থিতিতে স্বৈরতান্ত্রিক নেতৃত্ব কার্যকর।"
+      "keywords": [
+        "নেতৃত্ব",
+        "গণতান্ত্রিক নেতৃত্ব",
+        "স্বৈরতান্ত্রিক নেতৃত্ব",
+        "লাগামহীন নেতৃত্ব"
+      ],
+      "solution": "গণতান্ত্রিক (পরামর্শমূলক) নেতৃত্বে কর্মীদের মনোবল ও উৎপাদনশীলতা বৃদ্ধি পায়; জরুরি পরিস্থিতিতে স্বৈরতান্ত্রিক নেতৃত্ব কার্যকর।",
+      "paper_bn": "২য় পত্র",
+      "book_name": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা (২য় পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "MGT2-03",
@@ -511,12 +1091,32 @@
       "type": "CQ",
       "board": "Jashore",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Jashore 2021", "Cumilla 2022", "Chattogram 2023", "Dhaka 2024", "Jashore 2025", "Mymensingh 2025"],
-      "college_refs": ["Notre Dame College (NDC)", "Govt. Commerce College, Chattogram"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Jashore 2021",
+        "Cumilla 2022",
+        "Chattogram 2023",
+        "Dhaka 2024",
+        "Jashore 2025",
+        "Mymensingh 2025"
+      ],
+      "college_refs": [
+        "Notre Dame College (NDC)",
+        "Govt. Commerce College, Chattogram"
+      ],
       "source": "Somadhan / Satt Academy",
       "prompt": "উদ্দীপকের কর্মীর কোন স্তরের চাহিদা অপূর্ণ আছে (জৈবিক, নিরাপত্তা, সামাজিক, আত্মমর্যাদা, আত্মপ্রতিষ্ঠা) এবং আর্থিক/অনর্থিক প্রেষণার ভূমিকা কী?",
-      "keywords": ["প্রেষণা", "মাসলো", "চাহিদা সোপান", "আর্থিক প্রেষণা", "হার্জবার্গ"],
-      "solution": "মাসলোর ৫ স্তর (নিচ থেকে উপরে): জৈবিক → নিরাপত্তা → সামাজিক → আত্মমর্যাদা → আত্মপ্রতিষ্ঠা।"
+      "keywords": [
+        "প্রেষণা",
+        "মাসলো",
+        "চাহিদা সোপান",
+        "আর্থিক প্রেষণা",
+        "হার্জবার্গ"
+      ],
+      "solution": "মাসলোর ৫ স্তর (নিচ থেকে উপরে): জৈবিক → নিরাপত্তা → সামাজিক → আত্মমর্যাদা → আত্মপ্রতিষ্ঠা।",
+      "paper_bn": "২য় পত্র",
+      "book_name": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা (২য় পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "MKT1-01",
@@ -528,12 +1128,33 @@
       "type": "CQ",
       "board": "Dhaka",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Cumilla 2020", "Rajshahi 2022", "Dhaka 2023", "Chattogram 2024", "Dhaka 2025"],
-      "college_refs": ["Dhaka City College", "Viqarunnisa Noon College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Cumilla 2020",
+        "Rajshahi 2022",
+        "Dhaka 2023",
+        "Chattogram 2024",
+        "Dhaka 2025"
+      ],
+      "college_refs": [
+        "Dhaka City College",
+        "Viqarunnisa Noon College"
+      ],
       "source": "Somadhan / Test Paper Supplement",
       "prompt": "পরিবহন, গুদামজাতকরণ ও ক্রয়-বিক্রয়ের মাধ্যমে কোন ধরনের উপযোগ সৃষ্টি হয় তা উদ্দীপকের আলোকে ব্যাখ্যা করো।",
-      "keywords": ["উপযোগ", "রূপগত", "স্থানগত", "সময়গত", "স্বত্বগত", "গুদামজাতকরণ", "পরিবহন"],
-      "solution": "শিল্প → রূপগত; পরিবহন → স্থানগত; গুদামজাতকরণ → সময়গত; ক্রয়-বিক্রয় → স্বত্বগত; ব্যাংক/বিমা/শিক্ষা → সেবাগত উপযোগ।"
+      "keywords": [
+        "উপযোগ",
+        "রূপগত",
+        "স্থানগত",
+        "সময়গত",
+        "স্বত্বগত",
+        "গুদামজাতকরণ",
+        "পরিবহন"
+      ],
+      "solution": "শিল্প → রূপগত; পরিবহন → স্থানগত; গুদামজাতকরণ → সময়গত; ক্রয়-বিক্রয় → স্বত্বগত; ব্যাংক/বিমা/শিক্ষা → সেবাগত উপযোগ।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "উৎপাদন ব্যবস্থাপনা ও বিপণন (১ম পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "MKT1-02",
@@ -545,12 +1166,29 @@
       "type": "MCQ",
       "board": "Cumilla",
       "year": 2024,
-      "boards_repeated": ["Dhaka 2020", "Cumilla 2022", "Rajshahi 2023", "Cumilla 2024", "Sylhet 2025"],
-      "college_refs": ["RAJUK Uttara Model College", "Holy Cross College (HCC)"],
+      "boards_repeated": [
+        "Dhaka 2020",
+        "Cumilla 2022",
+        "Rajshahi 2023",
+        "Cumilla 2024",
+        "Sylhet 2025"
+      ],
+      "college_refs": [
+        "RAJUK Uttara Model College",
+        "Holy Cross College (HCC)"
+      ],
       "source": "Proyash Question Bank",
       "prompt": "প্রতি একক উৎপাদন ব্যয় সর্বনিম্ন এবং মুনাফা সর্বোচ্চ হয় কোন উৎপাদন মাত্রায়?",
-      "keywords": ["কাম্য উৎপাদন মাত্রা", "মৃত্যুবিন্দু", "একক ব্যয়", "ব্যবসায় অবস্থান"],
-      "solution": "উত্তর: কাম্য উৎপাদন মাত্রা (Optimum Production Scale)।"
+      "keywords": [
+        "কাম্য উৎপাদন মাত্রা",
+        "মৃত্যুবিন্দু",
+        "একক ব্যয়",
+        "ব্যবসায় অবস্থান"
+      ],
+      "solution": "উত্তর: কাম্য উৎপাদন মাত্রা (Optimum Production Scale)।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "উৎপাদন ব্যবস্থাপনা ও বিপণন (১ম পত্র)",
+      "type_bn": "বহুনির্বাচনী (MCQ)"
     },
     {
       "id": "MKT2-01",
@@ -562,12 +1200,36 @@
       "type": "CQ",
       "board": "Dhaka",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Rajshahi 2020", "Cumilla 2021", "Dhaka 2022", "Jashore 2023", "Dhaka 2024", "Dhaka 2025", "Chattogram 2025"],
-      "college_refs": ["Notre Dame College (NDC)", "Govt. Commerce College, Chattogram", "Dhaka City College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Rajshahi 2020",
+        "Cumilla 2021",
+        "Dhaka 2022",
+        "Jashore 2023",
+        "Dhaka 2024",
+        "Dhaka 2025",
+        "Chattogram 2025"
+      ],
+      "college_refs": [
+        "Notre Dame College (NDC)",
+        "Govt. Commerce College, Chattogram",
+        "Dhaka City College"
+      ],
       "source": "Somadhan / Satt Academy / Test Paper Supplement",
       "prompt": "উদ্দীপকের প্রতিষ্ঠানটির বিপণন মিশ্রণের ৪টি উপাদান (পণ্য, মূল্য, স্থান, প্রসার) এবং ভৌগোলিক/জনসংখ্যাভিত্তিক বাজার বিভক্তিকরণ বিশ্লেষণ করো।",
-      "keywords": ["বিপণন মিশ্রণ", "4P", "পণ্য", "মূল্য", "স্থান", "প্রসার", "বাজার বিভক্তিকরণ"],
-      "solution": "4P হলো Product (পণ্য), Price (মূল্য), Place (বণ্টন/স্থান), Promotion (প্রসার)। ভৌগোলিক, জনসংখ্যাভিত্তিক, মনস্তাত্ত্বিক ও আচরণগত — এই ৪টি বাজার বিভক্তিকরণের প্রধান ভিত্তি।"
+      "keywords": [
+        "বিপণন মিশ্রণ",
+        "4P",
+        "পণ্য",
+        "মূল্য",
+        "স্থান",
+        "প্রসার",
+        "বাজার বিভক্তিকরণ"
+      ],
+      "solution": "4P হলো Product (পণ্য), Price (মূল্য), Place (বণ্টন/স্থান), Promotion (প্রসার)। ভৌগোলিক, জনসংখ্যাভিত্তিক, মনস্তাত্ত্বিক ও আচরণগত — এই ৪টি বাজার বিভক্তিকরণের প্রধান ভিত্তি।",
+      "paper_bn": "২য় পত্র",
+      "book_name": "উৎপাদন ব্যবস্থাপনা ও বিপণন (২য় পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "MKT2-02",
@@ -579,12 +1241,32 @@
       "type": "CQ",
       "board": "Sylhet",
       "year": 2024,
-      "boards_repeated": ["Dhaka 2019", "Chattogram 2021", "Cumilla 2022", "Sylhet 2024", "Rajshahi 2025", "Dhaka 2025"],
-      "college_refs": ["Holy Cross College (HCC)", "Viqarunnisa Noon College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Chattogram 2021",
+        "Cumilla 2022",
+        "Sylhet 2024",
+        "Rajshahi 2025",
+        "Dhaka 2025"
+      ],
+      "college_refs": [
+        "Holy Cross College (HCC)",
+        "Viqarunnisa Noon College"
+      ],
       "source": "Satt Academy / Test Paper Supplement",
       "prompt": "বিক্রয় বৃদ্ধির হার ও মুনাফার অবস্থা দেখে পণ্যটি জীবনচক্রের কোন স্তরে রয়েছে তা নির্ণয় করে বিপণন কৌশল সুপারিশ করো।",
-      "keywords": ["পণ্য জীবনচক্র", "সূচনা", "প্রবৃদ্ধি", "পূর্ণতা", "পতন", "বিজ্ঞাপন"],
-      "solution": "সূচনা: মুনাফা ঋণাত্মক/কম, ব্যাপক বিজ্ঞাপন। প্রবৃদ্ধি: বিক্রয় ও মুনাফা দ্রুত বাড়ে। পূর্ণতা: বিক্রয় সর্বোচ্চ ও প্রতিযোগিতা তীব্র। পতন: বিক্রয় কমে যায়।"
+      "keywords": [
+        "পণ্য জীবনচক্র",
+        "সূচনা",
+        "প্রবৃদ্ধি",
+        "পূর্ণতা",
+        "পতন",
+        "বিজ্ঞাপন"
+      ],
+      "solution": "সূচনা: মুনাফা ঋণাত্মক/কম, ব্যাপক বিজ্ঞাপন। প্রবৃদ্ধি: বিক্রয় ও মুনাফা দ্রুত বাড়ে। পূর্ণতা: বিক্রয় সর্বোচ্চ ও প্রতিযোগিতা তীব্র। পতন: বিক্রয় কমে যায়।",
+      "paper_bn": "২য় পত্র",
+      "book_name": "উৎপাদন ব্যবস্থাপনা ও বিপণন (২য় পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "ICT-01",
@@ -596,12 +1278,34 @@
       "type": "CQ",
       "board": "Dhaka",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Rajshahi 2020", "Cumilla 2021", "Dhaka 2022", "Chattogram 2023", "Dhaka 2024", "Dhaka 2025", "Jashore 2025"],
-      "college_refs": ["Notre Dame College (NDC)", "RAJUK Uttara Model College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Rajshahi 2020",
+        "Cumilla 2021",
+        "Dhaka 2022",
+        "Chattogram 2023",
+        "Dhaka 2024",
+        "Dhaka 2025",
+        "Jashore 2025"
+      ],
+      "college_refs": [
+        "Notre Dame College (NDC)",
+        "RAJUK Uttara Model College"
+      ],
       "source": "Somadhan / Satt Academy / Proyash Question Bank",
       "prompt": "দশমিক/অক্টাল/হেক্সাডেসিমাল সংখ্যাকে ২-এর পরিপূরক পদ্ধতিতে বিয়োগ করো এবং উদ্দীপকের সার্কিটের সত্যক সারণি ও সরলীকরণ দেখাও।",
-      "keywords": ["২-এর পরিপূরক", "সংখ্যা পদ্ধতি", "সত্যক সারণি", "NAND", "NOR", "লজিক গেইট"],
-      "solution": "২-এর পরিপূরক = ১-এর পরিপূরক + ১। বিয়োগফল বের করতে ছোট/বিয়োজ্য সংখ্যার ২-এর পরিপূরক করে যোগ করতে হয়; অতিরিক্ত ক্যারি বিট বাদ দিতে হয়।"
+      "keywords": [
+        "২-এর পরিপূরক",
+        "সংখ্যা পদ্ধতি",
+        "সত্যক সারণি",
+        "NAND",
+        "NOR",
+        "লজিক গেইট"
+      ],
+      "solution": "২-এর পরিপূরক = ১-এর পরিপূরক + ১। বিয়োগফল বের করতে ছোট/বিয়োজ্য সংখ্যার ২-এর পরিপূরক করে যোগ করতে হয়; অতিরিক্ত ক্যারি বিট বাদ দিতে হয়।",
+      "paper_bn": "একক পত্র",
+      "book_name": "তথ্য ও যোগাযোগ প্রযুক্তি",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "ICT-02",
@@ -613,12 +1317,32 @@
       "type": "CQ",
       "board": "Cumilla",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Cumilla 2021", "Jashore 2022", "Rajshahi 2023", "Dhaka 2024", "Cumilla 2025"],
-      "college_refs": ["Dhaka City College", "Holy Cross College (HCC)"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Cumilla 2021",
+        "Jashore 2022",
+        "Rajshahi 2023",
+        "Dhaka 2024",
+        "Cumilla 2025"
+      ],
+      "college_refs": [
+        "Dhaka City College",
+        "Holy Cross College (HCC)"
+      ],
       "source": "Satt Academy / Test Paper Supplement",
       "prompt": "rowspan/colspan সহ HTML টেবিল তৈরি করো এবং C ভাষায় ১ থেকে n পর্যন্ত জোড়/বিজোড় সংখ্যার যোগফলের ফ্লোচার্ট ও কোড লিখো।",
-      "keywords": ["HTML", "rowspan", "colspan", "C প্রোগ্রামিং", "ফ্লোচার্ট", "অ্যালগরিদম"],
-      "solution": "HTML টেবিলে কলাম একত্র করতে colspan এবং সারি একত্র করতে rowspan ব্যবহার হয়। C লুপে sum=0 দিয়ে শুরু করে প্রতিটি পদ যোগ করতে হয়।"
+      "keywords": [
+        "HTML",
+        "rowspan",
+        "colspan",
+        "C প্রোগ্রামিং",
+        "ফ্লোচার্ট",
+        "অ্যালগরিদম"
+      ],
+      "solution": "HTML টেবিলে কলাম একত্র করতে colspan এবং সারি একত্র করতে rowspan ব্যবহার হয়। C লুপে sum=0 দিয়ে শুরু করে প্রতিটি পদ যোগ করতে হয়।",
+      "paper_bn": "একক পত্র",
+      "book_name": "তথ্য ও যোগাযোগ প্রযুক্তি",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "BAN-01",
@@ -630,12 +1354,31 @@
       "type": "CQ",
       "board": "Dhaka",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Cumilla 2021", "Rajshahi 2022", "Dhaka 2023", "Dhaka 2024", "Dhaka 2025"],
-      "college_refs": ["Notre Dame College (NDC)", "Viqarunnisa Noon College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Cumilla 2021",
+        "Rajshahi 2022",
+        "Dhaka 2023",
+        "Dhaka 2024",
+        "Dhaka 2025"
+      ],
+      "college_refs": [
+        "Notre Dame College (NDC)",
+        "Viqarunnisa Noon College"
+      ],
       "source": "Somadhan / Satt Academy",
       "prompt": "লালসালু উপন্যাসের মজিদের চরিত্রের ভণ্ডামি ও ধর্মব্যবসা অথবা সিরাজউদ্দৌলা নাটকে মীরজাফর ও ঘসেটি বেগমের ষড়যন্ত্র বিশ্লেষণ করো।",
-      "keywords": ["লালসালু", "মজিদ", "সিরাজউদ্দৌলা", "অপরিচিতা", "মীরজাফর"],
-      "solution": "উদ্দীপকের সাথে মিল (সাদৃশ্য) ও অমিল (বৈসাদৃশ্য) ৩টি প্যারায় লিখতে হয়: জ্ঞান (১), অনুধাবন (২), প্রয়োগ (৩), উচ্চতর দক্ষতা (৪)।"
+      "keywords": [
+        "লালসালু",
+        "মজিদ",
+        "সিরাজউদ্দৌলা",
+        "অপরিচিতা",
+        "মীরজাফর"
+      ],
+      "solution": "উদ্দীপকের সাথে মিল (সাদৃশ্য) ও অমিল (বৈসাদৃশ্য) ৩টি প্যারায় লিখতে হয়: জ্ঞান (১), অনুধাবন (২), প্রয়োগ (৩), উচ্চতর দক্ষতা (৪)।",
+      "paper_bn": "১ম পত্র",
+      "book_name": "বাংলা (১ম পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     },
     {
       "id": "ENG-01",
@@ -647,12 +1390,32 @@
       "type": "CQ",
       "board": "Dhaka",
       "year": 2025,
-      "boards_repeated": ["Dhaka 2019", "Rajshahi 2020", "Cumilla 2022", "Dhaka 2023", "Jashore 2024", "Dhaka 2025"],
-      "college_refs": ["Holy Cross College (HCC)", "RAJUK Uttara Model College"],
+      "boards_repeated": [
+        "Dhaka 2019",
+        "Rajshahi 2020",
+        "Cumilla 2022",
+        "Dhaka 2023",
+        "Jashore 2024",
+        "Dhaka 2025"
+      ],
+      "college_refs": [
+        "Holy Cross College (HCC)",
+        "RAJUK Uttara Model College"
+      ],
       "source": "Test Paper Supplement / Somadhan",
       "prompt": "Apply right forms of verbs, prepositions, sentence connectors, modifiers, and direct-to-indirect narration following Dhaka Board 2019–2025 grammar trends.",
-      "keywords": ["right form of verbs", "modifiers", "connectors", "narration", "preposition", "grammar"],
-      "solution": "High-yield HSC rules: subject-verb agreement, conditional sentences (Type 1/2/3), passive voice cues, participle/infinitive modifiers, and reporting verb tense shifts."
+      "keywords": [
+        "right form of verbs",
+        "modifiers",
+        "connectors",
+        "narration",
+        "preposition",
+        "grammar"
+      ],
+      "solution": "High-yield HSC rules: subject-verb agreement, conditional sentences (Type 1/2/3), passive voice cues, participle/infinitive modifiers, and reporting verb tense shifts.",
+      "paper_bn": "২য় পত্র",
+      "book_name": "ইংরেজি (২য় পত্র)",
+      "type_bn": "সৃজনশীল (CQ)"
     }
   ]
 }

@@ -44,7 +44,7 @@ with zipfile.ZipFile("$BUILD/unsigned.apk", "a", compression=zipfile.ZIP_DEFLATE
 PY
 "$BT/zipalign" -f -p 4 "$BUILD/unsigned.apk" "$BUILD/aligned.apk"
 
-KEYSTORE="$BUILD/vyron-release.jks"
+KEYSTORE="$AND/vyron-release.jks"
 if [ ! -f "$KEYSTORE" ]; then
   keytool -genkeypair -v -keystore "$KEYSTORE" \
     -alias vyronkey -keyalg RSA -keysize 2048 -validity 10000 \
@@ -53,7 +53,7 @@ if [ ! -f "$KEYSTORE" ]; then
 fi
 
 echo "[6/6] Signing APK (v1 + v2 + v3) & verifying..."
-OUT_APK="$DIST/Vyron-v1.1.apk"
+OUT_APK="$DIST/Vyron-v1.2.apk"
 "$BT/apksigner" sign \
   --ks "$KEYSTORE" \
   --ks-key-alias vyronkey \
