@@ -13,8 +13,9 @@ Offline & online HSC Business Studies (Commerce) study assistant for Bangladesh 
   - `engine/vyron_fast_engine.cpp` — Inverted Index, BM25 ranking, Jaccard trigram similarity
 
 ## Download APK
-Download `Vyron-v1.1.apk` from the **Releases** page (`v1.1.0`).
+Direct download: [Vyron-v1.1.apk](https://github.com/alorsikha89-cloud/vyron-hsc-commerce/raw/main/releases/Vyron-v1.1.apk)
 - Package: `com.vyron.study`
 - Android: `7.0+` (`minSdkVersion 24`, `targetSdkVersion 34`)
+- Size: `49 KB` (`49,692` bytes)
 - Signature: APK Signature Scheme `v2` + `v3` verified
 - SHA-256: `43556707869d681a33b3243d23660a8da820837cd7c56d6132acd27e76139f86`
